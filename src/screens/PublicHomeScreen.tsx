@@ -417,28 +417,28 @@ export const PublicHomeScreen: React.FC = () => {
       {/* HERO SECTION WITH DYNAMIC BACKGROUND SLIDER (Home only) */}
       {activePage === 'home' && (
       <section className="relative overflow-hidden bg-gradient-to-br from-[#FFF6F8] via-[#FCEBF1] to-[#F9DCE6] border-b border-pink-100">
-        {/* Dynamic Crossfading Grand Hero Background Images (Mobile + Desktop) */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* Desktop Full-Bleed Dynamic Background Slider (clean left fade so faces on right stay crisp) */}
+        <div className="hidden lg:block pointer-events-none absolute inset-0 overflow-hidden">
           {HERO_SLIDES.map((slide, idx) => (
             <img
               key={slide.src}
               src={slide.src}
               alt=""
               aria-hidden="true"
-              className={`absolute inset-0 w-full h-full object-cover object-[75%_top] sm:object-center transition-all duration-1000 ease-in-out ${
-                heroSlide === idx ? 'opacity-90 sm:opacity-95 scale-100' : 'opacity-0 scale-105'
+              className={`absolute inset-0 w-full h-full object-cover object-[85%_top] transition-all duration-1000 ease-in-out ${
+                heroSlide === idx ? 'opacity-95 scale-100' : 'opacity-0 scale-105'
               }`}
             />
           ))}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FFF6F8]/88 via-[#FCEBF1]/70 to-[#FFF6F8]/92 lg:bg-gradient-to-r lg:from-[#FFF6F8]/94 lg:via-[#FCEBF1]/68 lg:to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FFF6F8] via-[#FFF6F8]/90 to-transparent" />
         </div>
         {/* Decorative Gold & Crimson Glows */}
         <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#D4A017]/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#B8004C]/15 blur-3xl" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center relative z-10">
           {/* Left Hero Copy & Search Widget */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-5 order-2 lg:order-1">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#D4A017]/40 shadow-xs text-xs font-bold text-[#8C0039]">
               <Sparkles className="w-3.5 h-3.5 text-[#D4A017]" />
               <span>Bringing Hearts Together, Building Beautiful Futures</span>
@@ -620,15 +620,15 @@ export const PublicHomeScreen: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Hero Dynamic Slider Card */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative rounded-[28px] overflow-hidden shadow-[0_24px_60px_rgba(109,0,45,0.2)] border-4 border-white aspect-[4/4.3]">
+          {/* Right Hero Dynamic Slider Card (Shows FIRST on mobile with full crisp couple view!) */}
+          <div className="lg:col-span-5 relative order-1 lg:order-2">
+            <div className="relative rounded-[28px] overflow-hidden shadow-[0_20px_50px_rgba(109,0,45,0.22)] border-4 border-white aspect-[4/3.6] lg:aspect-[4/4.3]">
               {HERO_SLIDES.map((slide, idx) => (
                 <img
                   key={slide.src}
                   src={slide.src}
                   alt={slide.alt}
-                  className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-1000 ease-in-out ${
+                  className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-1000 ease-in-out ${
                     heroSlide === idx ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
                   }`}
                 />
