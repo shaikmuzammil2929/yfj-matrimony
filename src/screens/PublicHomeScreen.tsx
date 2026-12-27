@@ -37,16 +37,22 @@ import { api } from '../services/api';
 
 const HERO_SLIDES = [
   {
+    src: '/assets/hero-couple-bg.png',
+    alt: 'YFJ Matrimony Romantic Couple',
+    caption: 'Bringing Hearts Together',
+    sub: 'Find Your Perfect Life Partner on YFJ Matrimony',
+  },
+  {
     src: '/assets/wedding-hands.jpg',
     alt: 'Indian Bride and Groom Holding Hands',
     caption: '100% Family-Oriented Matchmaking',
-    sub: 'Bringing Hearts Together, Building Beautiful Futures',
+    sub: 'Trusted by Thousands of Families',
   },
   {
     src: '/assets/couple-portrait.jpg',
     alt: 'Happy Indian Couple - YFJ Matrimony',
-    caption: 'Trusted by Thousands of Families',
-    sub: 'Verified Profiles & Meaningful Connections',
+    caption: 'Verified Profiles & Real Connections',
+    sub: 'Your Family. Your Future. Our Priority.',
   },
 ];
 
@@ -411,7 +417,7 @@ export const PublicHomeScreen: React.FC = () => {
       {/* HERO SECTION WITH DYNAMIC BACKGROUND SLIDER (Home only) */}
       {activePage === 'home' && (
       <section className="relative overflow-hidden bg-gradient-to-br from-[#FFF6F8] via-[#FCEBF1] to-[#F9DCE6] border-b border-pink-100">
-        {/* Dynamic Crossfading Hero Background Images */}
+        {/* Dynamic Crossfading Grand Hero Background Images (Mobile + Desktop) */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           {HERO_SLIDES.map((slide, idx) => (
             <img
@@ -419,12 +425,12 @@ export const PublicHomeScreen: React.FC = () => {
               src={slide.src}
               alt=""
               aria-hidden="true"
-              className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-1000 ease-in-out ${
-                heroSlide === idx ? 'opacity-20 scale-105' : 'opacity-0 scale-100'
+              className={`absolute inset-0 w-full h-full object-cover object-[75%_top] sm:object-center transition-all duration-1000 ease-in-out ${
+                heroSlide === idx ? 'opacity-90 sm:opacity-95 scale-100' : 'opacity-0 scale-105'
               }`}
             />
           ))}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FFF7F9]/95 via-[#FCEBF1]/85 to-[#FFF7F9]/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FFF6F8]/88 via-[#FCEBF1]/70 to-[#FFF6F8]/92 lg:bg-gradient-to-r lg:from-[#FFF6F8]/94 lg:via-[#FCEBF1]/68 lg:to-transparent" />
         </div>
         {/* Decorative Gold & Crimson Glows */}
         <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#D4A017]/15 blur-3xl" />
