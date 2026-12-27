@@ -7,7 +7,7 @@ export const SplashScreen: React.FC = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       navigate(isAuthenticated ? 'home' : 'landing');
-    }, 3000);
+    }, 5000);
     return () => clearTimeout(timer);
   }, []);
 
