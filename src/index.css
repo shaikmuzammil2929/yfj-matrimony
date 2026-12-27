@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-crimson: #B8004C;
+    --brand-crimson-dark: #8C0039;
+    --brand-maroon: #5E0027;
+    --brand-gold: #D4A017;
+    --brand-gold-light: #F3D06B;
+    --brand-plum: #2D1120;
+    --brand-blush: #FFF7F9;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #2D1120;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-serif-brand {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* YFJ Matrimony Signature Gradients (Crimson & Royal Gold) */
+.bg-yfj-header {
+  background: linear-gradient(125deg, #6D002D 0%, #B8004C 55%, #D91B60 100%);
+}
+
+.bg-yfj-btn {
+  background: linear-gradient(90deg, #A30043 0%, #D40058 100%);
+}
+
+.bg-yfj-btn:hover {
+  background: linear-gradient(90deg, #8A0038 0%, #B8004C 100%);
+}
+
+.bg-yfj-gold {
+  background: linear-gradient(135deg, #F5D77F 0%, #D4A017 55%, #B8860B 100%);
+}
+
+.bg-yfj-canvas {
+  background: linear-gradient(180deg, #FFF9FA 0%, #FDF2F6 50%, #FFF7F9 100%);
+}
+
+.bg-yfj-upgrade {
+  background: linear-gradient(115deg, #6D002D 0%, #9E0042 52%, #B8860B 100%);
+}
+
+/* Compatibility aliases */
+.bg-sweet-header {
+  background: linear-gradient(125deg, #6D002D 0%, #B8004C 55%, #D91B60 100%);
+}
+.bg-sweet-btn {
+  background: linear-gradient(90deg, #A30043 0%, #D40058 100%);
+}
+.bg-sweet-btn:hover {
+  background: linear-gradient(90deg, #8A0038 0%, #B8004C 100%);
+}
+.bg-sweet-canvas {
+  background: linear-gradient(180deg, #FFF9FA 0%, #FDF2F6 50%, #FFF7F9 100%);
+}
+.bg-sweet-upgrade {
+  background: linear-gradient(115deg, #6D002D 0%, #9E0042 52%, #B8860B 100%);
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area padding for iOS/Android mobile browsers */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.5s ease-in-out infinite;
+}
