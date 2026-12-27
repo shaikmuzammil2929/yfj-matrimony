@@ -194,6 +194,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (path.startsWith('/profile') || path.startsWith('/settings')) return getUserToken() ? 'my-profile' : 'auth';
     if (path.startsWith('/plans') || path.startsWith('/subscriptions') || path.startsWith('/membership')) return getUserToken() ? 'subscriptions' : 'auth';
     if (path.startsWith('/support')) return getUserToken() ? 'support' : 'auth';
+    if (path === '/' && !sessionStorage.getItem('yfj_splash_seen')) {
+      return 'splash';
+    }
     return 'landing';
   };
   const initialResetToken =

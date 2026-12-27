@@ -6,12 +6,22 @@ export const SplashScreen: React.FC = () => {
 
   useEffect(() => {
     const timer = setTimeout(() => {
+      try {
+        sessionStorage.setItem('yfj_splash_seen', '1');
+      } catch {
+        // ignore
+      }
       navigate(isAuthenticated ? 'home' : 'landing');
     }, 5000);
     return () => clearTimeout(timer);
   }, []);
 
   const handleGetStarted = () => {
+    try {
+      sessionStorage.setItem('yfj_splash_seen', '1');
+    } catch {
+      // ignore
+    }
     navigate(isAuthenticated ? 'home' : 'landing');
   };
 
@@ -49,7 +59,7 @@ export const SplashScreen: React.FC = () => {
         <img
           src="/assets/splash-yfj.png"
           alt="YFJ Matrimony — Find Your Life Partner"
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-center brightness-105 contrast-[1.03] saturate-[1.06]"
         />
 
         {/* Logo Glow & Shimmer Effect over Top YFJ Matrimony Logo */}
