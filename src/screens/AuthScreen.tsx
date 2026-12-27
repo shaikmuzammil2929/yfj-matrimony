@@ -503,36 +503,36 @@ export const AuthScreen: React.FC = () => {
   }
 
   return (
-    <div className="relative flex flex-col min-h-[100dvh] lg:min-h-[780px] md:max-w-lg md:mx-auto md:my-6 md:rounded-[32px] md:shadow-2xl md:border md:border-pink-100 bg-yfj-canvas overflow-hidden">
-      {/* Top Curved Crimson & Gold Wave Header with Logo Pill (matches image copy 2.png, NO status bar) */}
-      <div className="relative bg-yfj-header pt-4 pb-8 px-4 flex justify-center items-center z-20">
+    <div className="relative flex flex-col min-h-[100dvh] lg:min-h-[720px] md:max-w-md md:mx-auto md:my-4 md:rounded-[32px] md:shadow-2xl md:border md:border-pink-100 bg-yfj-canvas overflow-hidden">
+      {/* Top Curved Crimson & Gold Wave Header with Logo Pill (NO status bar) */}
+      <div className="relative bg-yfj-header pt-3 pb-6 px-4 flex justify-center items-center z-20 shrink-0">
         <button
           type="button"
           onClick={() => navigate('landing')}
-          className="absolute left-4 top-4 inline-flex items-center gap-1 text-xs font-bold text-white/95 bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full transition"
+          className="absolute left-4 top-3 inline-flex items-center gap-1 text-xs font-bold text-white/95 bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full transition"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Home</span>
         </button>
-        <div className="bg-white px-5 py-1.5 rounded-full shadow-lg border-2 border-[#D4A017]/50">
+        <div className="bg-white px-4 py-1 rounded-full shadow-lg border-2 border-[#D4A017]/50">
           <img
             src={platformSettings.logo_url || '/assets/logo.png'}
             alt={platformSettings.platform_name || 'YFJ Matrimony'}
-            className="h-9 sm:h-10 w-auto object-contain"
+            className="h-8 w-auto object-contain"
           />
         </div>
         <svg
           viewBox="0 0 400 28"
           preserveAspectRatio="none"
-          className="absolute -bottom-1 left-0 w-full h-5 pointer-events-none"
+          className="absolute -bottom-1 left-0 w-full h-4 pointer-events-none"
         >
           <path d="M0,0 Q200,32 400,0 L400,28 L0,28 Z" fill="#D4A017" />
           <path d="M0,4 Q200,34 400,4 L400,28 L0,28 Z" fill="transparent" />
         </svg>
       </div>
 
-      {/* Hero Wedding Hands Image */}
-      <div className="relative -mt-4 h-48 sm:h-54 w-full overflow-hidden shrink-0">
+      {/* Compact Hero Wedding Hands Image so entire Login fits on 1 screen */}
+      <div className="relative -mt-3 h-32 sm:h-38 w-full overflow-hidden shrink-0">
         <img
           src={authSec.heroImageUrl || '/assets/wedding-hands.jpg'}
           alt="YFJ Matrimony"
@@ -542,189 +542,106 @@ export const AuthScreen: React.FC = () => {
       </div>
 
       {/* Main Curved Auth Card */}
-      <div className="relative z-10 -mt-5 flex-1 rounded-t-[34px] bg-gradient-to-b from-white/95 via-[#FFF7F9] to-[#FCEBF1] px-6 pt-5 pb-6 shadow-[0_-10px_30px_rgba(109,0,45,0.08)] flex flex-col justify-between">
+      <div className="relative z-10 -mt-5 flex-1 rounded-t-[30px] bg-gradient-to-b from-white/95 via-[#FFF7F9] to-[#FCEBF1] px-5 pt-4 pb-4 shadow-[0_-10px_30px_rgba(109,0,45,0.08)] flex flex-col justify-between">
         <div>
           {view === 'login' && (
-            <div className="text-center mb-3 space-y-1">
-              <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-pink-200 shadow-2xs text-[11px] font-bold text-[#8C0039]">
+            <div className="text-center mb-2">
+              <span className="inline-block px-3 py-0.5 rounded-full bg-white border border-pink-200 shadow-2xs text-[10px] font-bold text-[#8C0039]">
                 ❤ Your Family. Your Future. Our Priority. ❤
               </span>
             </div>
           )}
-          <h1 className="font-serif-brand text-[25px] font-extrabold text-center text-[#8C0039] tracking-tight">
+          <h1 className="font-serif-brand text-[22px] font-extrabold text-center text-[#8C0039] tracking-tight leading-tight">
             {view === 'forgot'
               ? 'Forgot Password'
               : view === 'reset'
               ? 'Set New Password'
               : authSec.heading || 'Find Your Life Partner'}
           </h1>
-          <p className="text-center text-xs font-semibold text-[#4A1D33]/75 mt-1 mb-4">
+          <p className="text-center text-[11px] font-semibold text-[#4A1D33]/75 mt-0.5 mb-3">
             {view === 'login'
-              ? authSec.subheading || 'A Trusted Matrimony Platform for Serious Relationships'
+              ? authSec.subheading || 'Sign in with your Email & Password'
               : authSec.subheading || 'Trusted Matrimony for Serious Relationships'}
           </p>
 
           {errorMsg && (
-            <div className="mb-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold px-3.5 py-2.5 rounded-2xl">
+            <div className="mb-2.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold px-3.5 py-2 rounded-2xl">
               {errorMsg}
             </div>
           )}
 
-          {/* LOGIN VIEW */}
+          {/* SINGLE-SCREEN EMAIL LOGIN VIEW */}
           {view === 'login' && (
-            <div className="space-y-3">
-              {/* Method Switcher */}
-              <div className="grid grid-cols-2 gap-1.5 bg-white p-1 rounded-full border border-pink-100 text-[11px] font-bold">
-                {(
-                  [
-                    { id: 'password', label: 'Email / Mobile' },
-                    { id: 'otp', label: 'Email OTP' },
-                  ] as const
-                ).map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => {
-                      setLoginMethod(m.id);
-                      setErrorMsg('');
-                    }}
-                    className={`py-1.5 rounded-full transition ${
-                      loginMethod === m.id ? 'bg-sweet-btn text-white shadow' : 'text-[#0c1f57]/75'
-                    }`}
-                  >
-                    {m.label}
-                  </button>
-                ))}
+            <form onSubmit={handleLoginSubmit} className="space-y-2.5">
+              <div className="flex items-center bg-white rounded-full px-4 py-2.5 shadow-sm border border-pink-100">
+                <Mail className="w-4 h-4 text-[#8C0039] mr-2.5 shrink-0" />
+                <input
+                  type="email"
+                  required
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
+                  placeholder="Enter your email address"
+                  className="w-full bg-transparent text-sm font-semibold text-[#2D1120] focus:outline-none"
+                />
               </div>
 
-              <form onSubmit={handleLoginSubmit} className="space-y-2.5">
-                <div className="flex items-center bg-white rounded-full px-4 py-2.5 shadow-sm border border-pink-100">
-                  <Mail className="w-4 h-4 text-[#0c1f57] mr-2.5 shrink-0" />
-                  <input
-                    type={loginMethod === 'otp' ? 'email' : 'text'}
-                    required
-                    value={identifier}
-                    onChange={(e) => setIdentifier(e.target.value)}
-                    placeholder={loginMethod === 'otp' ? 'Enter email address for OTP' : 'Enter email or mobile number'}
-                    className="w-full bg-transparent text-sm font-semibold text-[#0c1f57] focus:outline-none"
-                  />
-                </div>
-
-                {loginMethod !== 'otp' ? (
-                  <div className="flex items-center bg-white rounded-full px-4 py-2.5 shadow-sm border border-pink-100">
-                    <Lock className="w-4 h-4 text-[#0c1f57] mr-2.5 shrink-0" />
-                    <input
-                      type={showLoginPass ? 'text' : 'password'}
-                      required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Enter password"
-                      className="w-full bg-transparent text-sm font-semibold text-[#0c1f57] focus:outline-none"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowLoginPass((s) => !s)}
-                      aria-label={showLoginPass ? 'Hide password' : 'Show password'}
-                      className="text-[#0c1f57]/60 hover:text-[#ec0075] ml-2"
-                    >
-                      {showLoginPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                ) : (
-                  loginOtpSent && (
-                    <input
-                      type="text"
-                      required
-                      maxLength={6}
-                      value={loginOtp}
-                      onChange={(e) => setLoginOtp(e.target.value)}
-                      placeholder="Enter 6-digit Email OTP"
-                      className="w-full text-center tracking-[0.4em] bg-white rounded-full px-4 py-2.5 shadow-sm border border-pink-200 text-base font-extrabold text-[#0c1f57]"
-                    />
-                  )
-                )}
-
-                <div className="flex items-center justify-between text-xs px-1">
-                  <label className="flex items-center gap-1.5 font-semibold text-[#0c1f57]/75 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={rememberMe}
-                      onChange={(e) => setRememberMe(e.target.checked)}
-                      className="accent-[#ec0075]"
-                    />
-                    Remember me
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setView('forgot');
-                      setErrorMsg('');
-                    }}
-                    className="font-bold text-[#ec0075] hover:underline"
-                  >
-                    Forgot Password?
-                  </button>
-                </div>
-
+              <div className="flex items-center bg-white rounded-full px-4 py-2.5 shadow-sm border border-pink-100">
+                <Lock className="w-4 h-4 text-[#8C0039] mr-2.5 shrink-0" />
+                <input
+                  type={showLoginPass ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter password"
+                  className="w-full bg-transparent text-sm font-semibold text-[#2D1120] focus:outline-none"
+                />
                 <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full bg-sweet-btn text-white font-bold text-sm py-3 rounded-full shadow-lg shadow-pink-500/30 flex items-center justify-center gap-2 active:scale-[0.98] transition disabled:opacity-70"
+                  type="button"
+                  onClick={() => setShowLoginPass((s) => !s)}
+                  aria-label={showLoginPass ? 'Hide password' : 'Show password'}
+                  className="text-[#4A1D33]/60 hover:text-[#B8004C] ml-2"
                 >
-                  {loading ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <>
-                      <span>
-                        {loginMethod === 'otp' && !loginOtpSent ? 'Send Email OTP' : 'Sign In'}
-                      </span>
-                      <ArrowRight className="w-4 h-4" />
-                    </>
-                  )}
+                  {showLoginPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
-              </form>
-
-              {/* OR + Real Google Sign-In */}
-              <div className="flex items-center gap-3 my-2">
-                <div className="h-px flex-1 bg-[#0c1f57]/15" />
-                <span className="text-[11px] font-extrabold text-[#0c1f57]">OR</span>
-                <div className="h-px flex-1 bg-[#0c1f57]/15" />
               </div>
 
-              <div className="flex flex-col items-center gap-2">
-                {(() => {
-                  const isApp = typeof window !== 'undefined' && (window.location.search.includes('app=1') || Boolean((window as any).ReactNativeWebView));
-                  return (
-                    <>
-                      {!isApp && <div ref={googleBtnRef} className={`${gsiRendered ? 'min-h-[40px]' : 'hidden'} flex items-center justify-center`} />}
-                      {(isApp || !gsiRendered) && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if ((window as any).ReactNativeWebView) {
-                              (window as any).ReactNativeWebView.postMessage(
-                                JSON.stringify({ type: 'GOOGLE_SIGNIN_REQUEST' })
-                              );
-                            } else {
-                              window.location.href = `/api/user/auth/google-oauth-start${isApp ? '?app=1' : ''}`;
-                            }
-                          }}
-                          className="w-full max-w-[310px] bg-white border border-slate-300 hover:bg-slate-50 text-[#0c1f57] font-bold text-xs py-2.5 px-4 rounded-full shadow-xs flex items-center justify-center gap-2.5"
-                        >
-                          <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-                            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.24 0-5.99-2.19-6.97-5.13H1.02v3.14C3.03 21.15 7.21 24 12 24Z"/>
-                            <path fill="#FBBC05" d="M5.03 14.02c-.25-.73-.39-1.52-.39-2.32s.14-1.59.39-2.32V6.24H1.02C.37 7.54 0 9.01 0 11.7s.37 4.16 1.02 5.46l4.01-3.14Z"/>
-                            <path fill="#EA4335" d="M12 4.85c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.03 2.85 1.02 6.24l4.01 3.14c.98-2.94 3.73-5.13 6.97-5.13Z"/>
-                          </svg>
-                          <span>Continue with Google</span>
-                        </button>
-                      )}
-                    </>
-                  );
-                })()}
+              <div className="flex items-center justify-between text-xs px-1">
+                <label className="flex items-center gap-1.5 font-semibold text-[#4A1D33]/75 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="accent-[#B8004C]"
+                  />
+                  Remember me
+                </label>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setView('forgot');
+                    setErrorMsg('');
+                  }}
+                  className="font-bold text-[#B8004C] hover:underline"
+                >
+                  Forgot Password?
+                </button>
               </div>
-            </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-yfj-btn text-white font-bold text-sm py-3 rounded-full shadow-lg shadow-pink-500/25 flex items-center justify-center gap-2 active:scale-[0.98] transition disabled:opacity-70"
+              >
+                {loading ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <>
+                    <span>Sign In</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </form>
           )}
 
           {/* FORGOT PASSWORD VIEW */}

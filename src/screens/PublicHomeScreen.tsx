@@ -1,18 +1,20 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Award,
   BadgeCheck,
   Bookmark,
+  Briefcase,
   CheckCircle2,
   Clock,
   Crown,
   Eye,
   Heart,
-  HelpCircle,
+  Home,
+  Info,
   Lock,
+  LogIn,
   Mail,
-  MapPin,
   Menu,
   MessageCircle,
   Phone,
@@ -21,7 +23,6 @@ import {
   Shield,
   ShieldCheck,
   SlidersHorizontal,
-  Smartphone,
   Sparkles,
   Star,
   Target,
@@ -32,6 +33,21 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { api } from '../services/api';
+
+const HERO_SLIDES = [
+  {
+    src: '/assets/wedding-hands.jpg',
+    alt: 'Indian Bride and Groom Holding Hands',
+    caption: '100% Family-Oriented Matchmaking',
+    sub: 'Bringing Hearts Together, Building Beautiful Futures',
+  },
+  {
+    src: '/assets/couple-portrait.jpg',
+    alt: 'Happy Indian Couple - YFJ Matrimony',
+    caption: 'Trusted by Thousands of Families',
+    sub: 'Verified Profiles & Meaningful Connections',
+  },
+];
 
 export const PublicHomeScreen: React.FC = () => {
   const {
@@ -46,7 +62,31 @@ export const PublicHomeScreen: React.FC = () => {
   const cms = sections.public_home?.fields || {};
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [heroSlide, setHeroSlide] = useState(0);
   const [searchTab, setSearchTab] = useState<'id' | 'basic' | 'advanced'>('basic');
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal-section');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
   const [lookingFor, setLookingFor] = useState('Bride');
   const [minAge, setMinAge] = useState(21);
   const [maxAge, setMaxAge] = useState(35);
@@ -130,50 +170,42 @@ export const PublicHomeScreen: React.FC = () => {
     'Our mission is to connect individuals and families through a trusted and user-friendly matrimonial platform. We strive to help people find compatible life partners by providing a simple, convenient, and meaningful matchmaking experience built on trust, respect, and shared values.';
 
   return (
-    <div className="min-h-screen w-full bg-[#FFF9FA] text-[#2D1120] overflow-x-hidden">
-      {/* Top Crimson Announcement Bar */}
-      <div className="bg-[#6D002D] text-white text-xs py-2 px-4">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-medium">
-            <Heart className="w-3.5 h-3.5 text-[#F3D06B] fill-[#F3D06B]" />
-            <span>Thousands of happy marriages. One trusted platform.</span>
-          </div>
-          <div className="flex items-center gap-4 sm:gap-6">
-            <button
-              type="button"
-              onClick={() => scrollToSection('contact')}
-              className="flex items-center gap-1.5 hover:text-[#F3D06B] transition"
-            >
-              <Phone className="w-3.5 h-3.5" />
-              <span>{platformSettings.contact_number || '7036228278'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('splash')}
-              className="flex items-center gap-1.5 hover:text-[#F3D06B] transition font-semibold"
-            >
-              <Smartphone className="w-3.5 h-3.5 text-[#F3D06B]" />
-              <span>Mobile App View</span>
-            </button>
-          </div>
+    <div className="min-h-screen w-full bg-[#FFF9FA] text-[#2D1120] overflow-x-hidden pb-16 lg:pb-0">
+      {/* Top Auto-Scrolling Crimson Announcement Bar (image copy 4.png fix) */}
+      <div className="bg-[#6D002D] text-white text-xs py-2 overflow-hidden border-b border-[#D4A017]/30">
+        <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-8 font-medium px-4">
+              <span className="inline-flex items-center gap-2">
+                <Heart className="w-3.5 h-3.5 text-[#F3D06B] fill-[#F3D06B]" />
+                Thousands of happy marriages. One trusted platform.
+              </span>
+              <span className="text-[#F3D06B]">✦</span>
+              <span>YFJ Matrimony — Your Family. | Your Future. | Our Priority.</span>
+              <span className="text-[#F3D06B]">✦</span>
+              <span>100% Verified Profiles &amp; Family-Oriented Matchmaking</span>
+              <span className="text-[#F3D06B]">✦</span>
+              <span>Bringing Hearts Together, Building Beautiful Futures</span>
+            </div>
+          ))}
         </div>
       </div>
 
       {/* Main Sticky Header */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-pink-100 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
           {/* Logo + Tagline */}
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="flex items-center gap-2.5 text-left shrink-0"
+            className="flex items-center gap-2 text-left shrink-0"
           >
             <img
               src={platformSettings.logo_url || '/assets/logo.png'}
               alt="YFJ Matrimony"
-              className="h-11 sm:h-13 w-auto object-contain"
+              className="h-10 sm:h-12 w-auto object-contain"
             />
-            <div className="hidden sm:block">
+            <div className="hidden xl:block">
               <p className="text-[11px] font-bold tracking-wide text-[#8C0039]">
                 Your Family. | Your Future. | Our Priority.
               </p>
@@ -202,47 +234,47 @@ export const PublicHomeScreen: React.FC = () => {
             </button>
           </nav>
 
-          {/* Auth CTA Buttons */}
-          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          {/* Auth CTA Buttons + Mobile Login Button (image copy 3.png fix) */}
+          <div className="flex items-center gap-2 shrink-0">
             {isAuthenticated ? (
               <button
                 type="button"
                 onClick={() => navigate('home')}
-                className="px-5 py-2.5 rounded-full bg-yfj-btn text-white text-xs font-extrabold shadow-md hover:shadow-lg transition flex items-center gap-1.5"
+                className="px-4 sm:px-5 py-2 rounded-full bg-yfj-btn text-white text-xs font-extrabold shadow-md hover:shadow-lg transition flex items-center gap-1.5"
               >
-                <span>Go to Dashboard</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Dashboard</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             ) : (
               <>
                 <button
                   type="button"
                   onClick={() => navigate('auth')}
-                  className="px-4 py-2 rounded-full border-2 border-[#B8004C] text-[#B8004C] text-xs font-extrabold hover:bg-pink-50 transition"
+                  className="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border-2 border-[#B8004C] text-[#B8004C] text-xs font-extrabold hover:bg-pink-50 transition"
                 >
                   Login
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('auth')}
-                  className="px-5 py-2.5 rounded-full bg-yfj-btn text-white text-xs font-extrabold shadow-md hover:shadow-lg transition flex items-center gap-1.5"
+                  className="hidden sm:flex px-5 py-2 rounded-full bg-yfj-btn text-white text-xs font-extrabold shadow-md hover:shadow-lg transition items-center gap-1.5"
                 >
                   <UserPlus className="w-3.5 h-3.5" />
                   <span>Create Profile</span>
                 </button>
               </>
             )}
-          </div>
 
-          {/* Mobile Hamburger */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Menu"
-            className="lg:hidden p-2 rounded-xl border border-pink-100 text-[#8C0039] hover:bg-pink-50"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+            {/* Mobile Hamburger */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle Menu"
+              className="lg:hidden p-2 rounded-xl border border-pink-100 text-[#8C0039] hover:bg-pink-50"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Drawer Menu */}
@@ -297,8 +329,23 @@ export const PublicHomeScreen: React.FC = () => {
         )}
       </header>
 
-      {/* HERO SECTION (Grand Banner matching file_00000000de2481fd8b33087b78a329b3.png) */}
+      {/* HERO SECTION WITH DYNAMIC BACKGROUND SLIDER */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#FFF6F8] via-[#FCEBF1] to-[#F9DCE6] border-b border-pink-100">
+        {/* Dynamic Crossfading Hero Background Images */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          {HERO_SLIDES.map((slide, idx) => (
+            <img
+              key={slide.src}
+              src={slide.src}
+              alt=""
+              aria-hidden="true"
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-1000 ease-in-out ${
+                heroSlide === idx ? 'opacity-20 scale-105' : 'opacity-0 scale-100'
+              }`}
+            />
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FFF7F9]/95 via-[#FCEBF1]/85 to-[#FFF7F9]/60" />
+        </div>
         {/* Decorative Gold & Crimson Glows */}
         <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#D4A017]/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#B8004C]/15 blur-3xl" />
@@ -487,26 +534,44 @@ export const PublicHomeScreen: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Hero Visual Showcase */}
+          {/* Right Hero Dynamic Slider Card */}
           <div className="lg:col-span-5 relative">
             <div className="relative rounded-[28px] overflow-hidden shadow-[0_24px_60px_rgba(109,0,45,0.2)] border-4 border-white aspect-[4/4.3]">
-              <img
-                src="/assets/wedding-hands.jpg"
-                alt="YFJ Matrimony Wedding Celebration"
-                className="w-full h-full object-cover object-center"
-              />
+              {HERO_SLIDES.map((slide, idx) => (
+                <img
+                  key={slide.src}
+                  src={slide.src}
+                  alt={slide.alt}
+                  className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-1000 ease-in-out ${
+                    heroSlide === idx ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
+                  }`}
+                />
+              ))}
               <div
-                className="absolute inset-x-0 bottom-0 p-5 text-white"
+                className="absolute inset-x-0 bottom-0 p-5 text-white z-10"
                 style={{
-                  background: 'linear-gradient(0deg, rgba(94,0,39,0.88) 0%, rgba(94,0,39,0) 100%)',
+                  background: 'linear-gradient(0deg, rgba(94,0,39,0.9) 0%, rgba(94,0,39,0) 100%)',
                 }}
               >
                 <p className="text-xs font-bold uppercase tracking-wider text-[#F3D06B]">
-                  100% Family-Oriented Matchmaking
+                  {HERO_SLIDES[heroSlide].caption}
                 </p>
                 <p className="font-serif-brand text-lg font-bold mt-0.5">
-                  Bringing Hearts Together Since Day One
+                  {HERO_SLIDES[heroSlide].sub}
                 </p>
+                <div className="flex items-center gap-1.5 mt-3">
+                  {HERO_SLIDES.map((s, idx) => (
+                    <button
+                      key={s.src}
+                      type="button"
+                      onClick={() => setHeroSlide(idx)}
+                      aria-label={`Slide ${idx + 1}`}
+                      className={`h-2 rounded-full transition-all ${
+                        heroSlide === idx ? 'w-6 bg-[#F3D06B]' : 'w-2 bg-white/50 hover:bg-white'
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -514,7 +579,7 @@ export const PublicHomeScreen: React.FC = () => {
       </section>
 
       {/* ABOUT YFJ MATRIMONY */}
-      <section id="about" className="py-14 sm:py-20 px-4 sm:px-6 bg-white">
+      <section id="about" className="reveal-section py-14 sm:py-20 px-4 sm:px-6 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5">
             <div className="relative rounded-[28px] overflow-hidden shadow-xl border-4 border-[#FFF5F7] aspect-[4/4.2]">
@@ -548,7 +613,7 @@ export const PublicHomeScreen: React.FC = () => {
       </section>
 
       {/* OUR MISSION & OUR VISION */}
-      <section className="py-14 sm:py-16 px-4 sm:px-6 bg-yfj-canvas border-y border-pink-100">
+      <section className="reveal-section py-14 sm:py-16 px-4 sm:px-6 bg-yfj-canvas border-y border-pink-100">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-white rounded-3xl p-7 shadow-sm border border-pink-100 space-y-3">
             <div className="w-12 h-12 rounded-2xl bg-pink-50 flex items-center justify-center text-[#B8004C]">
@@ -568,7 +633,7 @@ export const PublicHomeScreen: React.FC = () => {
       </section>
 
       {/* OUR VALUES */}
-      <section className="py-14 sm:py-18 px-4 sm:px-6 bg-white">
+      <section className="reveal-section py-14 sm:py-18 px-4 sm:px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-extrabold uppercase tracking-wider text-[#B8004C]">What Guides Us</span>
@@ -603,7 +668,7 @@ export const PublicHomeScreen: React.FC = () => {
       </section>
 
       {/* WHY CHOOSE YFJ MATRIMONY */}
-      <section id="why-yfj" className="py-14 sm:py-18 px-4 sm:px-6 bg-yfj-canvas border-t border-pink-100">
+      <section id="why-yfj" className="reveal-section py-14 sm:py-18 px-4 sm:px-6 bg-yfj-canvas border-t border-pink-100">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="font-serif-brand text-2xl sm:text-4xl font-extrabold text-[#5E0027]">
@@ -643,7 +708,7 @@ export const PublicHomeScreen: React.FC = () => {
       </section>
 
       {/* OUR SERVICES */}
-      <section id="services" className="py-14 sm:py-18 px-4 sm:px-6 bg-white">
+      <section id="services" className="reveal-section py-14 sm:py-18 px-4 sm:px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-extrabold uppercase tracking-wider text-[#B8004C]">What We Offer</span>
@@ -691,7 +756,7 @@ export const PublicHomeScreen: React.FC = () => {
       </section>
 
       {/* HOW IT WORKS / PROFILE REGISTRATION STEPS */}
-      <section id="how-it-works" className="py-14 sm:py-18 px-4 sm:px-6 bg-yfj-canvas border-y border-pink-100">
+      <section id="how-it-works" className="reveal-section py-14 sm:py-18 px-4 sm:px-6 bg-yfj-canvas border-y border-pink-100">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="font-serif-brand text-2xl sm:text-4xl font-extrabold text-[#5E0027]">
@@ -733,7 +798,7 @@ export const PublicHomeScreen: React.FC = () => {
       </section>
 
       {/* SUCCESS STORIES (Matching file_00000000de2481fd8b33087b78a329b3.png) */}
-      <section className="py-14 sm:py-18 px-4 sm:px-6 bg-white">
+      <section className="reveal-section py-14 sm:py-18 px-4 sm:px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="font-serif-brand text-2xl sm:text-4xl font-extrabold text-[#5E0027]">
@@ -809,7 +874,7 @@ export const PublicHomeScreen: React.FC = () => {
       </section>
 
       {/* CONTACT US SECTION */}
-      <section id="contact" className="py-14 sm:py-18 px-4 sm:px-6 bg-yfj-canvas">
+      <section id="contact" className="reveal-section py-14 sm:py-18 px-4 sm:px-6 bg-yfj-canvas">
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5 space-y-4">
             <span className="text-xs font-extrabold uppercase tracking-wider text-[#B8004C]">Get In Touch</span>
@@ -947,11 +1012,11 @@ export const PublicHomeScreen: React.FC = () => {
 
           <div className="space-y-2 text-xs">
             <h4 className="font-extrabold text-sm text-[#F3D06B] mb-3">Quick Links</h4>
-            <button type="button" onClick={() => scrollToSection('about')} className="block hover:text-[#F3D06B]">About YFJ</button>
-            <button type="button" onClick={() => scrollToSection('why-yfj')} className="block hover:text-[#F3D06B]">Why Choose YFJ</button>
-            <button type="button" onClick={() => scrollToSection('how-it-works')} className="block hover:text-[#F3D06B]">Profile Registration</button>
+            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="block hover:text-[#F3D06B]">Home</button>
+            <button type="button" onClick={() => scrollToSection('about')} className="block hover:text-[#F3D06B]">About Us</button>
+            <button type="button" onClick={() => scrollToSection('services')} className="block hover:text-[#F3D06B]">Our Services</button>
+            <button type="button" onClick={() => navigate(isAuthenticated ? 'home' : 'auth')} className="block hover:text-[#F3D06B]">Profile Login</button>
             <button type="button" onClick={() => scrollToSection('contact')} className="block hover:text-[#F3D06B]">Contact Us</button>
-            <button type="button" onClick={() => navigate('splash')} className="block hover:text-[#F3D06B]">Mobile App Splash</button>
           </div>
 
           <div className="space-y-2 text-xs">
@@ -989,6 +1054,42 @@ export const PublicHomeScreen: React.FC = () => {
           </div>
         </div>
       </footer>
+
+      {/* Mobile Sticky Bottom Quick Bar: Home | About Us | Our Services | Profile Login */}
+      <nav className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-pink-100 shadow-[0_-6px_24px_rgba(109,0,45,0.1)] px-2 py-1.5 flex items-center justify-around">
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-bold text-[#B8004C]"
+        >
+          <Home className="w-4 h-4" />
+          <span>Home</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => scrollToSection('about')}
+          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-semibold text-[#4A1D33] hover:text-[#B8004C]"
+        >
+          <Info className="w-4 h-4" />
+          <span>About Us</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => scrollToSection('services')}
+          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-semibold text-[#4A1D33] hover:text-[#B8004C]"
+        >
+          <Briefcase className="w-4 h-4" />
+          <span>Our Services</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => navigate(isAuthenticated ? 'home' : 'auth')}
+          className="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl bg-yfj-btn text-white text-[11px] font-bold shadow-xs"
+        >
+          <LogIn className="w-4 h-4" />
+          <span>{isAuthenticated ? 'Dashboard' : 'Profile Login'}</span>
+        </button>
+      </nav>
     </div>
   );
 };
