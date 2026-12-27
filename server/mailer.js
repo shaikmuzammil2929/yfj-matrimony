@@ -38,7 +38,7 @@ export async function sendMail({ to, subject, html, template = 'general' }) {
     throw new Error(errMsg);
   }
 
-  const fromName = process.env.SMTP_FROM_NAME || 'Sweet Soul';
+  const fromName = process.env.SMTP_FROM_NAME || 'YFJ Matrimony';
   const fromEmail = process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER;
 
   try {
@@ -57,17 +57,17 @@ export async function sendMail({ to, subject, html, template = 'general' }) {
 }
 
 export async function sendOtpEmail(to, name, otp, purpose = 'Verification') {
-  const subject = `${otp} is your Sweet Soul Matrimony ${purpose} OTP`;
+  const subject = `${otp} is your YFJ Matrimony ${purpose} OTP`;
   const html = `
     <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 520px; margin: 0 auto; background: #fdf4fa; padding: 24px; border-radius: 20px; border: 1px solid #f5cde3;">
       <div style="text-align: center; padding-bottom: 16px;">
-        <h1 style="margin: 0; color: #0c1f57; font-size: 22px;">Sweet Souls <span style="color: #ec0075;">Matrimony</span></h1>
+        <h1 style="margin: 0; color: #0c1f57; font-size: 22px;">YFJ Matrimony <span style="color: #ec0075;">Matrimony</span></h1>
         <p style="margin: 4px 0 0; color: #556; font-size: 13px;">Find Your Perfect Life Partner</p>
       </div>
       <div style="background: #ffffff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 14px rgba(12,31,87,0.06);">
         <p style="margin: 0 0 12px; color: #0c1f57; font-size: 15px;">Hello <strong>${name || 'Member'}</strong>,</p>
         <p style="margin: 0 0 18px; color: #334155; font-size: 14px; line-height: 1.5;">
-          Use the One-Time Password (OTP) below to complete your <strong>${purpose}</strong> on Sweet Souls Matrimony. This code is valid for 10 minutes.
+          Use the One-Time Password (OTP) below to complete your <strong>${purpose}</strong> on YFJ Matrimony. This code is valid for 10 minutes.
         </p>
         <div style="text-align: center; margin: 20px 0;">
           <span style="display: inline-block; background: linear-gradient(90deg, #e1006f, #ff238f); color: #ffffff; font-size: 28px; font-weight: 800; letter-spacing: 8px; padding: 12px 28px; border-radius: 14px;">
@@ -82,11 +82,11 @@ export async function sendOtpEmail(to, name, otp, purpose = 'Verification') {
 }
 
 export async function sendResetPasswordEmail(to, name, resetUrl) {
-  const subject = 'Reset Your Sweet Souls Matrimony Password';
+  const subject = 'Reset Your YFJ Matrimony Password';
   const html = `
     <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 520px; margin: 0 auto; background: #fdf4fa; padding: 24px; border-radius: 20px; border: 1px solid #f5cde3;">
       <div style="text-align: center; padding-bottom: 16px;">
-        <h1 style="margin: 0; color: #0c1f57; font-size: 22px;">Sweet Souls <span style="color: #ec0075;">Matrimony</span></h1>
+        <h1 style="margin: 0; color: #0c1f57; font-size: 22px;">YFJ Matrimony <span style="color: #ec0075;">Matrimony</span></h1>
       </div>
       <div style="background: #ffffff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 14px rgba(12,31,87,0.06);">
         <p style="margin: 0 0 12px; color: #0c1f57; font-size: 15px;">Hello <strong>${name || 'Member'}</strong>,</p>
@@ -107,13 +107,13 @@ export async function sendResetPasswordEmail(to, name, resetUrl) {
 }
 
 export async function sendWelcomeEmail(to, name, memberId) {
-  const subject = 'Welcome to Sweet Souls Matrimony!';
+  const subject = 'Welcome to YFJ Matrimony!';
   const html = `
     <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 520px; margin: 0 auto; background: #fdf4fa; padding: 24px; border-radius: 20px; border: 1px solid #f5cde3;">
       <div style="background: #ffffff; padding: 24px; border-radius: 16px;">
         <h2 style="margin: 0 0 10px; color: #0c1f57;">Welcome, ${name}! 🎉</h2>
         <p style="color: #334155; font-size: 14px; line-height: 1.5;">
-          Your Sweet Souls Matrimony account is ready. Your Member ID is <strong style="color: #ec0075;">${memberId}</strong>.
+          Your YFJ Matrimony account is ready. Your Member ID is <strong style="color: #ec0075;">${memberId}</strong>.
         </p>
       </div>
     </div>

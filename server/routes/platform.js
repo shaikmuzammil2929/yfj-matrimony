@@ -61,7 +61,7 @@ db.exec(`
     launch_date TEXT DEFAULT '',
     launch_countdown_seconds INTEGER NOT NULL DEFAULT 3,
     launch_animation_enabled INTEGER NOT NULL DEFAULT 1,
-    launch_announcement_text TEXT DEFAULT 'Sweet Soul – Find Your Perfect Partner Here.',
+    launch_announcement_text TEXT DEFAULT 'YFJ Matrimony – Find Your Perfect Partner Here.',
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
   );
 `);
@@ -74,12 +74,12 @@ ensurePlatformCol('launch_mode_enabled', 'INTEGER NOT NULL DEFAULT 0');
 ensurePlatformCol('launch_date', "TEXT DEFAULT ''");
 ensurePlatformCol('launch_countdown_seconds', 'INTEGER NOT NULL DEFAULT 3');
 ensurePlatformCol('launch_animation_enabled', 'INTEGER NOT NULL DEFAULT 1');
-ensurePlatformCol('launch_announcement_text', "TEXT DEFAULT 'Sweet Soul – Find Your Perfect Partner Here.'");
+ensurePlatformCol('launch_announcement_text', "TEXT DEFAULT 'YFJ Matrimony – Find Your Perfect Partner Here.'");
 ensurePlatformCol('contact_address', "TEXT DEFAULT 'Hyderabad, Telangana, India'");
 ensurePlatformCol('announcement_bar_text', "TEXT DEFAULT 'New Year Special – Gold Coin Gift for the First 10 Successful Couples!'");
 ensurePlatformCol('announcement_bar_enabled', 'INTEGER NOT NULL DEFAULT 1');
 ensurePlatformCol('max_profile_photos', 'INTEGER NOT NULL DEFAULT 6');
-ensurePlatformCol('header_title', "TEXT DEFAULT 'Sweet Souls Matrimony'");
+ensurePlatformCol('header_title', "TEXT DEFAULT 'YFJ Matrimony'");
 ensurePlatformCol('header_animation_enabled', 'INTEGER NOT NULL DEFAULT 1');
 ensurePlatformCol('special_offer_enabled', 'INTEGER NOT NULL DEFAULT 1');
 ensurePlatformCol('special_offer_title', "TEXT DEFAULT 'NEW YEAR SPECIAL OFFER'");
@@ -103,7 +103,7 @@ const settingsCount = db.prepare('SELECT COUNT(*) as c FROM general_settings').g
 if (settingsCount === 0) {
   db.prepare(`
     INSERT INTO general_settings (id, platform_name, tagline, admin_email, support_email, contact_number, timezone, logo_url, favicon_url, seo_description, contact_address)
-    VALUES (1, 'Sweet Souls Matrimony', 'Find Your Perfect Life Partner', 'sweetsoulsmatrimony69@gmail.com', 'sweetsoulsmatrimony69@gmail.com', '7989133869', '(GMT+05:30) India Standard Time', '/assets/logo.png', '/assets/favicon.png', 'A trusted matrimony platform to find your perfect life partner with verified profiles, safe communication and smart match suggestions.', 'Hyderabad, Telangana, India')
+    VALUES (1, 'YFJ Matrimony', 'Find Your Perfect Life Partner', 'support@yfjmatrimony.in', 'support@yfjmatrimony.in', '7989133869', '(GMT+05:30) India Standard Time', '/assets/logo.png', '/assets/favicon.png', 'A trusted matrimony platform to find your perfect life partner with verified profiles, safe communication and smart match suggestions.', 'Hyderabad, Telangana, India')
   `).run();
 }
 
@@ -144,12 +144,12 @@ router.patch('/settings', requireAdmin(), async (req, res) => {
     b.launch_date ?? cur.launch_date ?? '',
     Number(b.launch_countdown_seconds ?? cur.launch_countdown_seconds ?? 3),
     b.launch_animation_enabled !== undefined ? (b.launch_animation_enabled ? 1 : 0) : (cur.launch_animation_enabled ?? 1),
-    b.launch_announcement_text ?? cur.launch_announcement_text ?? 'Sweet Soul – Find Your Perfect Partner Here.',
+    b.launch_announcement_text ?? cur.launch_announcement_text ?? 'YFJ Matrimony – Find Your Perfect Partner Here.',
     b.contact_address ?? cur.contact_address ?? 'Hyderabad, Telangana, India',
     b.announcement_bar_text ?? cur.announcement_bar_text ?? 'New Year Special – Gold Coin Gift for the First 10 Successful Couples!',
     b.announcement_bar_enabled !== undefined ? (b.announcement_bar_enabled ? 1 : 0) : (cur.announcement_bar_enabled ?? 1),
     Number(b.max_profile_photos ?? cur.max_profile_photos ?? 6),
-    b.header_title ?? cur.header_title ?? 'Sweet Souls Matrimony',
+    b.header_title ?? cur.header_title ?? 'YFJ Matrimony',
     b.header_animation_enabled !== undefined ? (b.header_animation_enabled ? 1 : 0) : (cur.header_animation_enabled ?? 1),
     b.special_offer_enabled !== undefined ? (b.special_offer_enabled ? 1 : 0) : (cur.special_offer_enabled ?? 1),
     b.special_offer_title ?? cur.special_offer_title ?? 'NEW YEAR SPECIAL OFFER',
@@ -213,7 +213,7 @@ router.post('/s3/upload', requireAdmin(['super_admin', 'editor', 'staff']), uplo
   const accessKeyId = awsRow?.key_id || process.env.AWS_ACCESS_KEY_ID;
   const secretAccessKey = awsRow ? decryptSecret(awsRow.encrypted_secret) : process.env.AWS_SECRET_ACCESS_KEY;
   const region = process.env.AWS_REGION || 'ap-south-2';
-  const bucket = process.env.AWS_S3_BUCKET || 'sweetsoul';
+  const bucket = process.env.AWS_S3_BUCKET || 'yfjmatrimony';
 
   let url = '';
   let key = '';

@@ -503,13 +503,13 @@ export const AuthScreen: React.FC = () => {
   }
 
   return (
-    <div className="relative flex flex-col min-h-[100dvh] lg:min-h-[720px] md:max-w-md md:mx-auto md:my-4 md:rounded-[32px] md:shadow-2xl md:border md:border-pink-100 bg-yfj-canvas overflow-hidden">
+    <div className="relative flex flex-col h-[100dvh] md:h-[min(92dvh,720px)] md:max-w-md md:mx-auto md:my-4 md:rounded-[32px] md:shadow-2xl md:border md:border-pink-100 bg-yfj-canvas overflow-hidden">
       {/* Top Curved Crimson & Gold Wave Header with Logo Pill (NO status bar) */}
-      <div className="relative bg-yfj-header pt-3 pb-6 px-4 flex justify-center items-center z-20 shrink-0">
+      <div className="relative bg-yfj-header pt-2.5 pb-5 px-4 flex justify-center items-center z-20 shrink-0">
         <button
           type="button"
           onClick={() => navigate('landing')}
-          className="absolute left-4 top-3 inline-flex items-center gap-1 text-xs font-bold text-white/95 bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full transition"
+          className="absolute left-4 top-2.5 inline-flex items-center gap-1 text-xs font-bold text-white/95 bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full transition"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Home</span>
@@ -518,7 +518,7 @@ export const AuthScreen: React.FC = () => {
           <img
             src={platformSettings.logo_url || '/assets/logo.png'}
             alt={platformSettings.platform_name || 'YFJ Matrimony'}
-            className="h-8 w-auto object-contain"
+            className="h-7 w-auto object-contain"
           />
         </div>
         <svg
@@ -531,8 +531,8 @@ export const AuthScreen: React.FC = () => {
         </svg>
       </div>
 
-      {/* Compact Hero Wedding Hands Image so entire Login fits on 1 screen */}
-      <div className="relative -mt-3 h-32 sm:h-38 w-full overflow-hidden shrink-0">
+      {/* Compact Hero Wedding Hands Image so entire Login fits on 1 locked screen */}
+      <div className="relative -mt-3 h-24 sm:h-30 w-full overflow-hidden shrink-0">
         <img
           src={authSec.heroImageUrl || '/assets/wedding-hands.jpg'}
           alt="YFJ Matrimony"
@@ -542,7 +542,7 @@ export const AuthScreen: React.FC = () => {
       </div>
 
       {/* Main Curved Auth Card */}
-      <div className="relative z-10 -mt-5 flex-1 rounded-t-[30px] bg-gradient-to-b from-white/95 via-[#FFF7F9] to-[#FCEBF1] px-5 pt-4 pb-4 shadow-[0_-10px_30px_rgba(109,0,45,0.08)] flex flex-col justify-between">
+      <div className="relative z-10 -mt-4 flex-1 rounded-t-[28px] bg-gradient-to-b from-white/95 via-[#FFF7F9] to-[#FCEBF1] px-5 pt-3 pb-3 shadow-[0_-10px_30px_rgba(109,0,45,0.08)] flex flex-col justify-between overflow-hidden">
         <div>
           {view === 'login' && (
             <div className="text-center mb-2">

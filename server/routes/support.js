@@ -110,7 +110,7 @@ async function uploadAttachmentToS3OrBase64(file, ticketId) {
   const accessKeyId = awsRow?.key_id || process.env.AWS_ACCESS_KEY_ID;
   const secretAccessKey = awsRow ? decryptSecret(awsRow.encrypted_secret) : process.env.AWS_SECRET_ACCESS_KEY;
   const region = process.env.AWS_REGION || 'ap-south-2';
-  const bucket = process.env.AWS_S3_BUCKET || 'sweetsoul';
+  const bucket = process.env.AWS_S3_BUCKET || 'yfjmatrimony';
   if (accessKeyId && secretAccessKey) {
     try {
       const key = `support-attachments/${ticketId}/${Date.now()}-${file.originalname.replace(/\s+/g, '_')}`;
@@ -223,7 +223,7 @@ router.post('/complaints', requireUser, upload.array('attachments', 4), async (r
     userId: req.user.id,
     ticketId: id,
     title: `Complaint ${id} Submitted`,
-    message: `Your complaint "${subject.trim()}" has been received by Sweet Souls Support.`,
+    message: `Your complaint "${subject.trim()}" has been received by YFJ Matrimony Support.`,
   });
   pushSupportNotification({
     recipientRole: 'admin',

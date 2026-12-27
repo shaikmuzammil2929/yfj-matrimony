@@ -412,13 +412,13 @@ export function initDatabase() {
       id INTEGER PRIMARY KEY CHECK (id = 1),
       title TEXT NOT NULL DEFAULT 'First 10 Couples – Gold Coin Gift',
       banner_text TEXT NOT NULL DEFAULT 'New Year Special – Gold Coin Gift for the First 10 Successful Couples!',
-      description TEXT NOT NULL DEFAULT 'The first 10 eligible couples who successfully complete their marriage through Sweet Souls Matrimony will receive a special personalized gold coin gift.',
+      description TEXT NOT NULL DEFAULT 'The first 10 eligible couples who successfully complete their marriage through YFJ Matrimony will receive a special personalized gold coin gift.',
       image_url TEXT DEFAULT '',
       start_date TEXT DEFAULT '2026-12-20',
       end_date TEXT DEFAULT '2027-03-31',
       max_couples INTEGER NOT NULL DEFAULT 10,
       approved_couples INTEGER NOT NULL DEFAULT 0,
-      terms_text TEXT DEFAULT 'Applicable to the first 10 verified couples who met and married via Sweet Souls Matrimony, subject to admin document verification.',
+      terms_text TEXT DEFAULT 'Applicable to the first 10 verified couples who met and married via YFJ Matrimony, subject to admin document verification.',
       active INTEGER NOT NULL DEFAULT 1,
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
@@ -847,7 +847,7 @@ function seedInitialData() {
       insKey.run(
         'key-aws-s3',
         'aws_s3',
-        'AWS S3 Bucket (sweetsoul)',
+        'AWS S3 Bucket (yfjmatrimony)',
         process.env.AWS_ACCESS_KEY_ID,
         encryptSecret(process.env.AWS_SECRET_ACCESS_KEY),
         'production',

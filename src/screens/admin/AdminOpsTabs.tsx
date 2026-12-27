@@ -773,7 +773,7 @@ export const SettingsTab: React.FC<{
       setForm((f: any) => ({ ...f, logo_url: res.url }));
       await api.patchSettings({ logo_url: res.url });
       await refreshPublicConfig();
-      showToast('Logo uploaded to AWS S3 (sweetsoul) & updated live!');
+      showToast('Logo uploaded to AWS S3 (yfjmatrimony) & updated live!');
     } catch (err: any) {
       showToast(err.message);
     } finally {
@@ -868,7 +868,7 @@ export const SettingsTab: React.FC<{
             <div>
               <label className="font-bold text-[#0c1f57]">Header Brand Title</label>
               <input
-                value={form.header_title || 'Sweet Souls Matrimony'}
+                value={form.header_title || 'YFJ Matrimony'}
                 onChange={(e) => setForm({ ...form, header_title: e.target.value })}
                 className="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 font-semibold"
               />
@@ -1024,7 +1024,7 @@ export const SettingsTab: React.FC<{
                 <label className="font-bold text-[#0c1f57]">Launch Announcement Text</label>
                 <input
                   type="text"
-                  value={form.launch_announcement_text || 'Sweet Soul – Find Your Perfect Partner Here.'}
+                  value={form.launch_announcement_text || 'YFJ Matrimony – Find Your Perfect Partner Here.'}
                   onChange={(e) => setForm({ ...form, launch_announcement_text: e.target.value })}
                   className="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 font-semibold bg-white"
                 />

@@ -241,12 +241,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       if (typeof window !== 'undefined') {
         // Clear legacy cached mock chats once after hard reset
-        if (!localStorage.getItem('sweetsoul_clean_v2')) {
-          localStorage.removeItem('sweetsoul_chats_v1');
-          localStorage.setItem('sweetsoul_clean_v2', '1');
+        if (!localStorage.getItem('yfj_clean_v2')) {
+          localStorage.removeItem('yfj_chats_v1');
+          localStorage.setItem('yfj_clean_v2', '1');
           return [];
         }
-        const saved = localStorage.getItem('sweetsoul_chats_v1');
+        const saved = localStorage.getItem('yfj_chats_v1');
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed)) return parsed;
@@ -261,7 +261,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     try {
       if (typeof window !== 'undefined') {
-        localStorage.setItem('sweetsoul_chats_v1', JSON.stringify(chats));
+        localStorage.setItem('yfj_chats_v1', JSON.stringify(chats));
       }
     } catch {
       // ignore

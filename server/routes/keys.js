@@ -101,7 +101,7 @@ router.post('/keys/:id/test', requireAdmin(), async (req, res) => {
         region: process.env.AWS_REGION || 'ap-south-2',
         credentials: { accessKeyId: row.key_id, secretAccessKey: secret },
       });
-      const bucket = process.env.AWS_S3_BUCKET || 'sweetsoul';
+      const bucket = process.env.AWS_S3_BUCKET || 'yfjmatrimony';
       await s3.send(new HeadBucketCommand({ Bucket: bucket }));
       ok = true;
       resultMsg = `AWS S3 bucket "${bucket}" reachable`;

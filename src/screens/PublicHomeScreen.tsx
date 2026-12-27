@@ -37,11 +37,11 @@ import { api } from '../services/api';
 
 const HERO_SLIDES = [
   {
-    src: '/assets/hero-couple-bg.png',
+    src: '/assets/hero-couple-main.png',
     alt: 'YFJ Matrimony Romantic Couple',
     caption: 'Bringing Hearts Together',
     sub: 'Find Your Perfect Life Partner on YFJ Matrimony',
-    posClass: 'object-[72%_top] lg:object-[85%_top]',
+    posClass: 'object-[55%_top] lg:object-[82%_15%]',
   },
   {
     src: '/assets/wedding-hands.jpg',

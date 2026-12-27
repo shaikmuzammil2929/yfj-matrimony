@@ -117,7 +117,7 @@ router.put('/profile', requireUser, (req, res) => {
   res.json({ user: buildFullUser(userId) });
 });
 
-// Upload Profile Avatar (AWS S3 'sweetsoul' bucket with base64 fallback)
+// Upload Profile Avatar (AWS S3 'yfjmatrimony' bucket with base64 fallback)
 router.post('/upload-avatar', requireUser, upload.single('file'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No image file provided' });
 
@@ -125,7 +125,7 @@ router.post('/upload-avatar', requireUser, upload.single('file'), async (req, re
   const accessKeyId = awsRow?.key_id || process.env.AWS_ACCESS_KEY_ID;
   const secretAccessKey = awsRow ? decryptSecret(awsRow.encrypted_secret) : process.env.AWS_SECRET_ACCESS_KEY;
   const region = process.env.AWS_REGION || 'ap-south-2';
-  const bucket = process.env.AWS_S3_BUCKET || 'sweetsoul';
+  const bucket = process.env.AWS_S3_BUCKET || 'yfjmatrimony';
 
   let avatarUrl = '';
   let storage = 's3';
@@ -170,7 +170,7 @@ async function saveFileToS3OrDataUrl(file, folder) {
   const accessKeyId = awsRow?.key_id || process.env.AWS_ACCESS_KEY_ID;
   const secretAccessKey = awsRow ? decryptSecret(awsRow.encrypted_secret) : process.env.AWS_SECRET_ACCESS_KEY;
   const region = process.env.AWS_REGION || 'ap-south-2';
-  const bucket = process.env.AWS_S3_BUCKET || 'sweetsoul';
+  const bucket = process.env.AWS_S3_BUCKET || 'yfjmatrimony';
   if (accessKeyId && secretAccessKey) {
     try {
       const key = `${folder}/${Date.now()}-${file.originalname.replace(/\s+/g, '_')}`;
@@ -288,7 +288,7 @@ router.post('/id-proof', requireUser, upload.single('file'), async (req, res) =>
   const accessKeyId = awsRow?.key_id || process.env.AWS_ACCESS_KEY_ID;
   const secretAccessKey = awsRow ? decryptSecret(awsRow.encrypted_secret) : process.env.AWS_SECRET_ACCESS_KEY;
   const region = process.env.AWS_REGION || 'ap-south-2';
-  const bucket = process.env.AWS_S3_BUCKET || 'sweetsoul';
+  const bucket = process.env.AWS_S3_BUCKET || 'yfjmatrimony';
 
   if (accessKeyId && secretAccessKey) {
     try {
@@ -392,7 +392,7 @@ router.post('/admin/users', requireAdmin(['super_admin', 'editor', 'staff']), (r
   if (cleanEmail && db.prepare('SELECT id FROM users WHERE LOWER(email) = ?').get(cleanEmail)) {
     return res.status(409).json({ error: 'Email already exists' });
   }
-  const passHash = bcrypt.hashSync(b.password || 'SweetSouls@123', 10);
+  const passHash = bcrypt.hashSync(b.password || 'yfjMatrimony@123', 10);
 
   db.prepare(`
     INSERT INTO users (id, member_id, full_name, email, phone, password_hash, avatar_url, email_verified, verified_badge, plan, status, active)

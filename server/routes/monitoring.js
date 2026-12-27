@@ -25,7 +25,7 @@ router.get('/', requireAdmin(['super_admin', 'editor', 'staff'], 'dashboard'), (
   res.json({
     services: {
       backendApi: { status: 'connected', detail: 'Express REST API running' },
-      database: { status: dbOk ? 'connected' : 'error', detail: 'SQLite (server/data/sweetsoul.db)' },
+      database: { status: dbOk ? 'connected' : 'error', detail: 'SQLite (server/data/yfjmatrimony.db)' },
       redis: {
         status: redis.status,
         detail: redis.lastError ? `${redis.urlMasked} (${redis.lastError})` : redis.urlMasked,
@@ -36,7 +36,7 @@ router.get('/', requireAdmin(['super_admin', 'editor', 'staff'], 'dashboard'), (
       },
       awsS3: {
         status: awsKey ? awsKey.status : 'pending',
-        detail: awsKey ? `Bucket: ${process.env.AWS_S3_BUCKET || 'sweetsoul'}` : 'Not configured',
+        detail: awsKey ? `Bucket: ${process.env.AWS_S3_BUCKET || 'yfjmatrimony'}` : 'Not configured',
       },
       csvImport: {
         status: csvCount > 0 ? 'connected' : 'pending',

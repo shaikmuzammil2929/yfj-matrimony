@@ -74,7 +74,7 @@ export const DashboardTab: React.FC<{
             Welcome Back, Admin 👋
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Live platform metrics from Sweet Souls SQLite database.
+            Live platform metrics from YFJ Matrimony SQLite database.
           </p>
         </div>
         <div className="inline-flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-[#0c1f57] shadow-2xs self-start">

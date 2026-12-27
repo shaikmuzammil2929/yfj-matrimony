@@ -108,10 +108,10 @@ export const RolesPermissionsTab: React.FC = () => {
   ]);
 
   const [staffMembers, setStaffMembers] = useState([
-    { id: 'st-1', name: 'Rajeshwar G.', email: 'admin@sweetsouls.in', role: 'Super Admin', status: 'Online' },
-    { id: 'st-2', name: 'Ananya Sharma', email: 'ananya.ops@sweetsouls.in', role: 'Admin', status: 'Active' },
-    { id: 'st-3', name: 'Karthik Rao', email: 'support1@sweetsouls.in', role: 'Support Staff', status: 'Active' },
-    { id: 'st-4', name: 'Divya Menon', email: 'content@sweetsouls.in', role: 'Content Manager', status: 'Active' },
+    { id: 'st-1', name: 'Rajeshwar G.', email: 'admin@yfjmatrimony.in', role: 'Super Admin', status: 'Online' },
+    { id: 'st-2', name: 'Ananya Sharma', email: 'ananya.ops@yfjmatrimony.in', role: 'Admin', status: 'Active' },
+    { id: 'st-3', name: 'Karthik Rao', email: 'support1@yfjmatrimony.in', role: 'Support Staff', status: 'Active' },
+    { id: 'st-4', name: 'Divya Menon', email: 'content@yfjmatrimony.in', role: 'Content Manager', status: 'Active' },
   ]);
 
   const selectedRole = roles.find((r) => r.id === selectedRoleId) || roles[1];

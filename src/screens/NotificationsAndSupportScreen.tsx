@@ -234,7 +234,7 @@ export const SupportScreen: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
           <div>
             <h1 className="text-xl font-extrabold text-[#0c1f57]">Customer Support &amp; Complaints</h1>
-            <p className="text-xs text-[#0c1f57]/70">Raise complaints, track status &amp; chat live with Sweet Souls Support.</p>
+            <p className="text-xs text-[#0c1f57]/70">Raise complaints, track status &amp; chat live with YFJ Matrimony Support.</p>
           </div>
           {unreadSupportCount > 0 && (
             <button

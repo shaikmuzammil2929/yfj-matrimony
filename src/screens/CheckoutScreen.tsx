@@ -48,8 +48,8 @@ export const CheckoutScreen: React.FC = () => {
   const [method, setMethod] = useState<PaymentRecord['method']>('UPI');
   const [selectedTile, setSelectedTile] = useState<string>('upi');
   const [editingBilling, setEditingBilling] = useState(false);
-  const [billingName, setBillingName] = useState(currentUser?.fullName || onboarding.fullName || 'Sweet Souls Member');
-  const [billingEmail, setBillingEmail] = useState(currentUser?.email || onboarding.email || 'member@sweetsouls.in');
+  const [billingName, setBillingName] = useState(currentUser?.fullName || onboarding.fullName || 'YFJ Matrimony Member');
+  const [billingEmail, setBillingEmail] = useState(currentUser?.email || onboarding.email || 'member@yfjmatrimony.in');
   const [billingPhone, setBillingPhone] = useState(currentUser?.phone || onboarding.phone || '9840123456');
   const [agreed, setAgreed] = useState(true);
   const [processing, setProcessing] = useState(false);
@@ -75,9 +75,9 @@ export const CheckoutScreen: React.FC = () => {
   const gstAmount = Math.round(basePrice * 0.18);
   const totalPayable = basePrice + gstAmount;
 
-  const accountName = billingName || currentUser?.fullName || onboarding.fullName || 'Sweet Souls Member';
+  const accountName = billingName || currentUser?.fullName || onboarding.fullName || 'YFJ Matrimony Member';
   const accountId = currentUser?.memberId || 'SSM000001';
-  const accountEmail = billingEmail || currentUser?.email || onboarding.email || 'member@sweetsouls.in';
+  const accountEmail = billingEmail || currentUser?.email || onboarding.email || 'member@yfjmatrimony.in';
   const accountPhone = billingPhone || currentUser?.phone || onboarding.phone || '9840123456';
 
   // Background pre-warm Razorpay order/payment-link so clicking Proceed to Pay opens instantly

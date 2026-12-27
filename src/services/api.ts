@@ -1,5 +1,5 @@
-const ADMIN_TOKEN_KEY = 'sweet_souls_admin_token';
-const USER_TOKEN_KEY = 'sweet_souls_user_token';
+const ADMIN_TOKEN_KEY = 'yfj_matrimony_admin_token';
+const USER_TOKEN_KEY = 'yfj_matrimony_user_token';
 
 export function getAdminToken(): string | null {
   return localStorage.getItem(ADMIN_TOKEN_KEY);

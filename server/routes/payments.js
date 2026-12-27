@@ -63,15 +63,15 @@ router.post('/create-order', async (req, res) => {
       const pl = await razorpay.paymentLink.create({
         amount: totalAmount * 100,
         currency: 'INR',
-        description: `Sweet Souls - ${plan.name} (${durKey} Month${durKey === '1' ? '' : 's'})`,
+        description: `YFJ Matrimony - ${plan.name} (${durKey} Month${durKey === '1' ? '' : 's'})`,
         reference_id: txnId,
         customer: {
-          name: memberName || 'Sweet Souls Member',
+          name: memberName || 'YFJ Matrimony Member',
           ...(email ? { email } : {}),
           ...(cleanPhone.length === 10 ? { contact: `+91${cleanPhone}` } : {}),
         },
         notify: { sms: false, email: false },
-        callback_url: 'https://sweetsoulsmatrimony.in/api/payments/payment-link-callback',
+        callback_url: 'https://yfjmatrimony.in/api/payments/payment-link-callback',
         callback_method: 'get',
         notes: { txnId, planId: plan.id, durationMonths: durKey, memberId, memberName },
       });
@@ -194,13 +194,13 @@ router.post('/verify', (req, res) => {
 router.post('/callback', express.urlencoded({ extended: true }), (req, res) => {
   const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body || {};
   if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
-    return res.redirect('https://sweetsoulsmatrimony.in/?app=1&paymentError=cancelled');
+    return res.redirect('https://yfjmatrimony.in/?app=1&paymentError=cancelled');
   }
   const result = verifyAndActivatePayment({ razorpay_order_id, razorpay_payment_id, razorpay_signature, method: 'Razorpay' });
   if (!result.verified) {
-    return res.redirect('https://sweetsoulsmatrimony.in/?app=1&paymentError=verification_failed');
+    return res.redirect('https://yfjmatrimony.in/?app=1&paymentError=verification_failed');
   }
-  res.redirect(`https://sweetsoulsmatrimony.in/?app=1&paymentSuccess=1&plan=${encodeURIComponent(result.transaction?.plan_id || '')}`);
+  res.redirect(`https://yfjmatrimony.in/?app=1&paymentSuccess=1&plan=${encodeURIComponent(result.transaction?.plan_id || '')}`);
 });
 
 // Razorpay Payment Link Callback (GET) for Android WebView hosted checkout
@@ -214,7 +214,7 @@ router.get('/payment-link-callback', (req, res) => {
   } = req.query;
 
   if (!razorpay_payment_id || !razorpay_payment_link_id || !razorpay_signature || razorpay_payment_link_status !== 'paid') {
-    return res.redirect('https://sweetsoulsmatrimony.in/?app=1&paymentError=cancelled');
+    return res.redirect('https://yfjmatrimony.in/?app=1&paymentError=cancelled');
   }
 
   const creds = getActiveRazorpayCreds();
@@ -222,7 +222,7 @@ router.get('/payment-link-callback', (req, res) => {
   const expected = crypto.createHmac('sha256', creds.keySecret).update(payload).digest('hex');
 
   if (expected.length !== String(razorpay_signature).length || !crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(String(razorpay_signature)))) {
-    return res.redirect('https://sweetsoulsmatrimony.in/?app=1&paymentError=invalid_signature');
+    return res.redirect('https://yfjmatrimony.in/?app=1&paymentError=invalid_signature');
   }
 
   db.prepare(`
@@ -246,13 +246,13 @@ router.get('/payment-link-callback', (req, res) => {
     }
   }
   logAudit('payment_gateway', 'PAYMENT_LINK_VERIFIED', String(razorpay_payment_id), `Link=${razorpay_payment_link_id}`);
-  res.redirect(`https://sweetsoulsmatrimony.in/?app=1&paymentSuccess=1&plan=${encodeURIComponent(txn?.plan_id || '')}`);
+  res.redirect(`https://yfjmatrimony.in/?app=1&paymentSuccess=1&plan=${encodeURIComponent(txn?.plan_id || '')}`);
 });
 
 // Razorpay Webhook with HMAC verification
 router.post('/webhook', (req, res) => {
   const signature = req.headers['x-razorpay-signature'];
-  const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || 'sweet_souls_webhook_secret';
+  const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || 'yfj_matrimony_webhook_secret';
   const rawBody = JSON.stringify(req.body || {});
   const expected = crypto.createHmac('sha256', webhookSecret).update(rawBody).digest('hex');
 

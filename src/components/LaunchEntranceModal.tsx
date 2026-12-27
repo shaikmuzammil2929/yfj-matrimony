@@ -34,7 +34,7 @@ export const LaunchEntranceModal: React.FC<{
   const launchEnabled = (platformSettings as any)?.launch_mode_enabled !== 0;
   const animEnabled = (platformSettings as any)?.launch_animation_enabled !== 0;
   const announcement =
-    (platformSettings as any)?.launch_announcement_text || 'Sweet Souls Matrimony';
+    (platformSettings as any)?.launch_announcement_text || 'YFJ Matrimony';
 
   const [phase, setPhase] = useState<'checking' | 'playing' | 'revealing' | 'done'>('checking');
   const [countdown, setCountdown] = useState(5);
@@ -98,7 +98,7 @@ export const LaunchEntranceModal: React.FC<{
 
     const alreadyPlayed =
       typeof window !== 'undefined' &&
-      sessionStorage.getItem('sweetSoulsIntroPlayed') === 'true';
+      sessionStorage.getItem('yfjMatrimonyIntroPlayed') === 'true';
 
     if (alreadyPlayed) {
       setPhase('done');
@@ -110,7 +110,7 @@ export const LaunchEntranceModal: React.FC<{
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
     if (reducedMotion || !animEnabled) {
-      sessionStorage.setItem('sweetSoulsIntroPlayed', 'true');
+      sessionStorage.setItem('yfjMatrimonyIntroPlayed', 'true');
       setPhase('revealing');
       spawnHugeCelebration();
       return;
@@ -141,7 +141,7 @@ export const LaunchEntranceModal: React.FC<{
         if (prev <= 1) {
           clearInterval(interval);
           if (!forceOpen && typeof window !== 'undefined') {
-            sessionStorage.setItem('sweetSoulsIntroPlayed', 'true');
+            sessionStorage.setItem('yfjMatrimonyIntroPlayed', 'true');
           }
           setPhase('revealing');
           spawnHugeCelebration();
@@ -165,7 +165,7 @@ export const LaunchEntranceModal: React.FC<{
 
   const handleSkip = () => {
     if (!forceOpen && typeof window !== 'undefined') {
-      sessionStorage.setItem('sweetSoulsIntroPlayed', 'true');
+      sessionStorage.setItem('yfjMatrimonyIntroPlayed', 'true');
     }
     setPhase('revealing');
     spawnHugeCelebration();
@@ -182,7 +182,7 @@ export const LaunchEntranceModal: React.FC<{
             phase === 'revealing' ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
           role="dialog"
-          aria-label="Sweet Souls Matrimony Grand Launch"
+          aria-label="YFJ Matrimony Grand Launch"
         >
           {/* Left Royal Pink Curtain */}
           <div
@@ -223,14 +223,14 @@ export const LaunchEntranceModal: React.FC<{
               <div className="bg-white/95 rounded-3xl px-6 py-3 shadow-2xl border-2 border-amber-200/80">
                 <img
                   src={platformSettings.logo_url || '/assets/logo.png'}
-                  alt="Sweet Souls Matrimony"
+                  alt="YFJ Matrimony"
                   className="h-14 md:h-16 w-auto object-contain"
                 />
               </div>
             </div>
 
             <h1 className="text-3xl md:text-6xl font-serif-brand font-bold text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.35)] tracking-wide">
-              {announcement.includes('Sweet Soul') ? 'Sweet Souls Matrimony' : announcement}
+              {announcement.includes('YFJ Matrimony') ? 'YFJ Matrimony' : announcement}
             </h1>
             <p className="mt-1.5 text-xs md:text-base text-pink-100/95 font-medium">
               Find Your Perfect Partner Here

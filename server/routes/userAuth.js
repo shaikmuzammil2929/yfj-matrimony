@@ -375,13 +375,13 @@ router.post('/google', async (req, res) => {
 router.post('/google-redirect', express.urlencoded({ extended: true }), async (req, res) => {
   const credential = req.body?.credential;
   if (!credential) {
-    return res.redirect('https://sweetsoulsmatrimony.in/?app=1&googleError=missing_credential');
+    return res.redirect('https://yfjmatrimony.in/?app=1&googleError=missing_credential');
   }
   try {
     const verifyRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`);
     const info = await verifyRes.json();
     if (!verifyRes.ok || !info.sub || !info.email) {
-      return res.redirect('https://sweetsoulsmatrimony.in/?app=1&googleError=invalid_token');
+      return res.redirect('https://yfjmatrimony.in/?app=1&googleError=invalid_token');
     }
     const email = info.email.toLowerCase();
     let user = db.prepare('SELECT * FROM users WHERE google_id = ? OR LOWER(email) = ?').get(info.sub, email);
@@ -397,14 +397,14 @@ router.post('/google-redirect', express.urlencoded({ extended: true }), async (r
       sendWelcomeEmail(email, user.full_name, memberId).catch(() => {});
       logAudit(email, 'GOOGLE_REGISTER', memberId, 'Signed up with Google (App)');
     } else {
-      if (!user.active) return res.redirect('https://sweetsoulsmatrimony.in/?app=1&googleError=account_deactivated');
+      if (!user.active) return res.redirect('https://yfjmatrimony.in/?app=1&googleError=account_deactivated');
       db.prepare('UPDATE users SET google_id = COALESCE(google_id, ?), email_verified = 1 WHERE id = ?').run(info.sub, user.id);
       logAudit(email, 'GOOGLE_LOGIN', user.member_id, 'Signed in with Google (App)');
     }
     const { token } = createSession(user, req, true);
-    res.redirect(`https://sweetsoulsmatrimony.in/?app=1&googleToken=${encodeURIComponent(token)}`);
+    res.redirect(`https://yfjmatrimony.in/?app=1&googleToken=${encodeURIComponent(token)}`);
   } catch {
-    res.redirect('https://sweetsoulsmatrimony.in/?app=1&googleError=auth_failed');
+    res.redirect('https://yfjmatrimony.in/?app=1&googleError=auth_failed');
   }
 });
 
@@ -413,7 +413,7 @@ router.get('/google-oauth-start', (req, res) => {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   if (!clientId) return res.status(500).send('Google OAuth not configured');
   const isApp = req.query.app === '1';
-  const redirectUri = 'https://sweetsoulsmatrimony.in/api/user/auth/google-callback';
+  const redirectUri = 'https://yfjmatrimony.in/api/user/auth/google-callback';
   const params = new URLSearchParams({
     client_id: clientId,
     redirect_uri: redirectUri,
@@ -429,7 +429,7 @@ router.get('/google-callback', async (req, res) => {
   const { code, state } = req.query;
   const appSuffix = state === 'app' ? 'app=1&' : '';
   if (!code) {
-    return res.redirect(`https://sweetsoulsmatrimony.in/?${appSuffix}googleError=missing_code`);
+    return res.redirect(`https://yfjmatrimony.in/?${appSuffix}googleError=missing_code`);
   }
   try {
     const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
@@ -439,18 +439,18 @@ router.get('/google-callback', async (req, res) => {
         code: String(code),
         client_id: process.env.GOOGLE_CLIENT_ID || '',
         client_secret: process.env.GOOGLE_CLIENT_SECRET || '',
-        redirect_uri: 'https://sweetsoulsmatrimony.in/api/user/auth/google-callback',
+        redirect_uri: 'https://yfjmatrimony.in/api/user/auth/google-callback',
         grant_type: 'authorization_code',
       }),
     });
     const tokenData = await tokenRes.json();
     if (!tokenRes.ok || !tokenData.id_token) {
-      return res.redirect(`https://sweetsoulsmatrimony.in/?${appSuffix}googleError=token_exchange_failed`);
+      return res.redirect(`https://yfjmatrimony.in/?${appSuffix}googleError=token_exchange_failed`);
     }
     const verifyRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(tokenData.id_token)}`);
     const info = await verifyRes.json();
     if (!verifyRes.ok || !info.sub || !info.email) {
-      return res.redirect(`https://sweetsoulsmatrimony.in/?${appSuffix}googleError=invalid_token`);
+      return res.redirect(`https://yfjmatrimony.in/?${appSuffix}googleError=invalid_token`);
     }
     const email = info.email.toLowerCase();
     let user = db.prepare('SELECT * FROM users WHERE google_id = ? OR LOWER(email) = ?').get(info.sub, email);
@@ -466,14 +466,14 @@ router.get('/google-callback', async (req, res) => {
       sendWelcomeEmail(email, user.full_name, memberId).catch(() => {});
       logAudit(email, 'GOOGLE_REGISTER', memberId, 'Signed up with Google OAuth');
     } else {
-      if (!user.active) return res.redirect(`https://sweetsoulsmatrimony.in/?${appSuffix}googleError=account_deactivated`);
+      if (!user.active) return res.redirect(`https://yfjmatrimony.in/?${appSuffix}googleError=account_deactivated`);
       db.prepare('UPDATE users SET google_id = COALESCE(google_id, ?), email_verified = 1 WHERE id = ?').run(info.sub, user.id);
       logAudit(email, 'GOOGLE_LOGIN', user.member_id, 'Signed in with Google OAuth');
     }
     const { token } = createSession(user, req, true);
-    res.redirect(`https://sweetsoulsmatrimony.in/?${appSuffix}googleToken=${encodeURIComponent(token)}`);
+    res.redirect(`https://yfjmatrimony.in/?${appSuffix}googleToken=${encodeURIComponent(token)}`);
   } catch {
-    res.redirect(`https://sweetsoulsmatrimony.in/?${appSuffix}googleError=auth_failed`);
+    res.redirect(`https://yfjmatrimony.in/?${appSuffix}googleError=auth_failed`);
   }
 });
 
@@ -562,7 +562,7 @@ router.post('/forgot-password', async (req, res) => {
   }
 
   const origin = req.headers.origin && req.headers.origin !== 'null' ? req.headers.origin : null;
-  const frontendUrl = origin || process.env.FRONTEND_URL || 'https://sweetsoulsmatrimony.in';
+  const frontendUrl = origin || process.env.FRONTEND_URL || 'https://yfjmatrimony.in';
   const resetUrl = `${frontendUrl}/?resetToken=${encodeURIComponent(rawToken)}`;
 
   try {

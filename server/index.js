@@ -82,7 +82,7 @@ app.get('/child-safety', (_req, res) => {
 
     <h2>1. Strict Age Verification (18+ Only)</h2>
     <ul>
-      <li>Registration and use of Sweet Souls Matrimony are strictly limited to individuals aged 18 years or older.</li>
+      <li>Registration and use of YFJ Matrimony are strictly limited to individuals aged 18 years or older.</li>
       <li>Any account suspected or found to belong to a minor is immediately suspended and permanently removed.</li>
     </ul>
 
