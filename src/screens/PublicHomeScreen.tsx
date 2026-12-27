@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   Award,
   BadgeCheck,
@@ -65,6 +66,25 @@ export const PublicHomeScreen: React.FC = () => {
   const [heroSlide, setHeroSlide] = useState(0);
   const [searchTab, setSearchTab] = useState<'id' | 'basic' | 'advanced'>('basic');
 
+  type PublicPage = 'home' | 'about' | 'services' | 'why-yfj' | 'registration' | 'contact';
+  const getInitialPage = (): PublicPage => {
+    if (typeof window === 'undefined') return 'home';
+    const p = window.location.pathname.toLowerCase();
+    if (p.startsWith('/about')) return 'about';
+    if (p.startsWith('/services')) return 'services';
+    if (p.startsWith('/why-yfj')) return 'why-yfj';
+    if (p.startsWith('/registration')) return 'registration';
+    if (p.startsWith('/contact')) return 'contact';
+    return 'home';
+  };
+  const [activePage, setActivePage] = useState<PublicPage>(getInitialPage);
+
+  useEffect(() => {
+    const onPop = () => setActivePage(getInitialPage());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
   useEffect(() => {
     const timer = setInterval(() => {
       setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
@@ -82,11 +102,14 @@ export const PublicHomeScreen: React.FC = () => {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.08 }
     );
-    els.forEach((el) => observer.observe(el));
+    els.forEach((el) => {
+      el.classList.remove('is-visible');
+      observer.observe(el);
+    });
     return () => observer.disconnect();
-  }, []);
+  }, [activePage]);
   const [lookingFor, setLookingFor] = useState('Bride');
   const [minAge, setMinAge] = useState(21);
   const [maxAge, setMaxAge] = useState(35);
@@ -106,7 +129,27 @@ export const PublicHomeScreen: React.FC = () => {
   const [contactSuccess, setContactSuccess] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
 
+  const openSectionPage = (page: PublicPage) => {
+    setMobileMenuOpen(false);
+    setActivePage(page);
+    if (typeof window !== 'undefined') {
+      const target = page === 'home' ? '/' : `/${page}`;
+      if (window.location.pathname !== target) {
+        window.history.pushState({}, '', target);
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const scrollToSection = (id: string) => {
+    if (id === 'about' || id === 'services' || id === 'why-yfj' || id === 'contact') {
+      openSectionPage(id);
+      return;
+    }
+    if (id === 'how-it-works') {
+      openSectionPage('registration');
+      return;
+    }
     setMobileMenuOpen(false);
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -214,22 +257,22 @@ export const PublicHomeScreen: React.FC = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-5 text-[13px] font-bold text-[#4A1D33]">
-            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="text-[#B8004C] hover:text-[#8C0039] transition">
+            <button type="button" onClick={() => openSectionPage('home')} className={`transition ${activePage === 'home' ? 'text-[#B8004C]' : 'hover:text-[#B8004C]'}`}>
               Home
             </button>
-            <button type="button" onClick={() => scrollToSection('about')} className="hover:text-[#B8004C] transition">
+            <button type="button" onClick={() => openSectionPage('about')} className={`transition ${activePage === 'about' ? 'text-[#B8004C]' : 'hover:text-[#B8004C]'}`}>
               About YFJ
             </button>
-            <button type="button" onClick={() => scrollToSection('services')} className="hover:text-[#B8004C] transition">
+            <button type="button" onClick={() => openSectionPage('services')} className={`transition ${activePage === 'services' ? 'text-[#B8004C]' : 'hover:text-[#B8004C]'}`}>
               Our Services
             </button>
-            <button type="button" onClick={() => scrollToSection('why-yfj')} className="hover:text-[#B8004C] transition">
+            <button type="button" onClick={() => openSectionPage('why-yfj')} className={`transition ${activePage === 'why-yfj' ? 'text-[#B8004C]' : 'hover:text-[#B8004C]'}`}>
               Why Choose YFJ
             </button>
-            <button type="button" onClick={() => scrollToSection('how-it-works')} className="hover:text-[#B8004C] transition">
+            <button type="button" onClick={() => openSectionPage('registration')} className={`transition ${activePage === 'registration' ? 'text-[#B8004C]' : 'hover:text-[#B8004C]'}`}>
               Registration
             </button>
-            <button type="button" onClick={() => scrollToSection('contact')} className="hover:text-[#B8004C] transition">
+            <button type="button" onClick={() => openSectionPage('contact')} className={`transition ${activePage === 'contact' ? 'text-[#B8004C]' : 'hover:text-[#B8004C]'}`}>
               Contact Us
             </button>
           </nav>
@@ -281,12 +324,12 @@ export const PublicHomeScreen: React.FC = () => {
         {mobileMenuOpen && (
           <div className="lg:hidden bg-white border-t border-pink-100 px-4 py-4 space-y-2 shadow-lg">
             {[
-              { label: 'Home', action: () => { setMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-              { label: 'About YFJ', action: () => scrollToSection('about') },
-              { label: 'Our Services', action: () => scrollToSection('services') },
-              { label: 'Why Choose YFJ', action: () => scrollToSection('why-yfj') },
-              { label: 'Profile Registration', action: () => scrollToSection('how-it-works') },
-              { label: 'Contact Us', action: () => scrollToSection('contact') },
+              { label: 'Home', action: () => openSectionPage('home') },
+              { label: 'About YFJ', action: () => openSectionPage('about') },
+              { label: 'Our Services', action: () => openSectionPage('services') },
+              { label: 'Why Choose YFJ', action: () => openSectionPage('why-yfj') },
+              { label: 'Profile Registration', action: () => openSectionPage('registration') },
+              { label: 'Contact Us', action: () => openSectionPage('contact') },
             ].map((item) => (
               <button
                 key={item.label}
@@ -329,7 +372,44 @@ export const PublicHomeScreen: React.FC = () => {
         )}
       </header>
 
-      {/* HERO SECTION WITH DYNAMIC BACKGROUND SLIDER */}
+      {/* DEDICATED SECTION SUB-PAGE HEADER (when clicking menu option) */}
+      {activePage !== 'home' && (
+        <div className="bg-yfj-header text-white py-6 px-4 sm:px-6 border-b border-[#D4A017]/30">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <button
+                type="button"
+                onClick={() => openSectionPage('home')}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F3D06B] hover:underline mb-1"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Back to Home</span>
+              </button>
+              <h1 className="font-serif-brand text-2xl sm:text-3xl font-extrabold capitalize">
+                {activePage === 'about'
+                  ? 'About YFJ Matrimony'
+                  : activePage === 'services'
+                  ? 'Our Matrimonial Services'
+                  : activePage === 'why-yfj'
+                  ? 'Why Choose YFJ Matrimony'
+                  : activePage === 'registration'
+                  ? 'Profile Registration Guide'
+                  : 'Contact Us'}
+              </h1>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate(isAuthenticated ? 'home' : 'auth')}
+              className="px-5 py-2.5 rounded-full bg-yfj-gold text-[#4A001E] text-xs font-extrabold shadow-md hover:brightness-105 transition"
+            >
+              {isAuthenticated ? 'Go to Dashboard' : 'Create Free Profile'}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* HERO SECTION WITH DYNAMIC BACKGROUND SLIDER (Home only) */}
+      {activePage === 'home' && (
       <section className="relative overflow-hidden bg-gradient-to-br from-[#FFF6F8] via-[#FCEBF1] to-[#F9DCE6] border-b border-pink-100">
         {/* Dynamic Crossfading Hero Background Images */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -577,8 +657,11 @@ export const PublicHomeScreen: React.FC = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/* ABOUT YFJ MATRIMONY */}
+      {(activePage === 'home' || activePage === 'about') && (
+      <>
       <section id="about" className="reveal-section py-14 sm:py-20 px-4 sm:px-6 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5">
@@ -666,8 +749,11 @@ export const PublicHomeScreen: React.FC = () => {
           </div>
         </div>
       </section>
+      </>
+      )}
 
       {/* WHY CHOOSE YFJ MATRIMONY */}
+      {(activePage === 'home' || activePage === 'why-yfj') && (
       <section id="why-yfj" className="reveal-section py-14 sm:py-18 px-4 sm:px-6 bg-yfj-canvas border-t border-pink-100">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
@@ -706,8 +792,10 @@ export const PublicHomeScreen: React.FC = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/* OUR SERVICES */}
+      {(activePage === 'home' || activePage === 'services') && (
       <section id="services" className="reveal-section py-14 sm:py-18 px-4 sm:px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
@@ -754,8 +842,10 @@ export const PublicHomeScreen: React.FC = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/* HOW IT WORKS / PROFILE REGISTRATION STEPS */}
+      {(activePage === 'home' || activePage === 'registration') && (
       <section id="how-it-works" className="reveal-section py-14 sm:py-18 px-4 sm:px-6 bg-yfj-canvas border-y border-pink-100">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
@@ -796,8 +886,11 @@ export const PublicHomeScreen: React.FC = () => {
           </div>
         </div>
       </section>
+      )}
 
-      {/* SUCCESS STORIES (Matching file_00000000de2481fd8b33087b78a329b3.png) */}
+      {/* SUCCESS STORIES (Home only) */}
+      {activePage === 'home' && (
+      <>
       <section className="reveal-section py-14 sm:py-18 px-4 sm:px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
@@ -872,8 +965,11 @@ export const PublicHomeScreen: React.FC = () => {
           </button>
         </div>
       </section>
+      </>
+      )}
 
       {/* CONTACT US SECTION */}
+      {(activePage === 'home' || activePage === 'contact') && (
       <section id="contact" className="reveal-section py-14 sm:py-18 px-4 sm:px-6 bg-yfj-canvas">
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5 space-y-4">
@@ -993,6 +1089,7 @@ export const PublicHomeScreen: React.FC = () => {
           </form>
         </div>
       </section>
+      )}
 
       {/* FOOTER */}
       <footer className="bg-[#5E0027] text-white pt-12 pb-8 px-4 sm:px-6">
@@ -1012,7 +1109,7 @@ export const PublicHomeScreen: React.FC = () => {
 
           <div className="space-y-2 text-xs">
             <h4 className="font-extrabold text-sm text-[#F3D06B] mb-3">Quick Links</h4>
-            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="block hover:text-[#F3D06B]">Home</button>
+            <button type="button" onClick={() => openSectionPage('home')} className="block hover:text-[#F3D06B]">Home</button>
             <button type="button" onClick={() => scrollToSection('about')} className="block hover:text-[#F3D06B]">About Us</button>
             <button type="button" onClick={() => scrollToSection('services')} className="block hover:text-[#F3D06B]">Our Services</button>
             <button type="button" onClick={() => navigate(isAuthenticated ? 'home' : 'auth')} className="block hover:text-[#F3D06B]">Profile Login</button>
@@ -1059,8 +1156,8 @@ export const PublicHomeScreen: React.FC = () => {
       <nav className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-pink-100 shadow-[0_-6px_24px_rgba(109,0,45,0.1)] px-2 py-1.5 flex items-center justify-around">
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-bold text-[#B8004C]"
+          onClick={() => openSectionPage('home')}
+          className={`flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-bold ${activePage === 'home' ? 'text-[#B8004C]' : 'text-[#4A1D33]'}`}
         >
           <Home className="w-4 h-4" />
           <span>Home</span>

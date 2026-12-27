@@ -496,6 +496,18 @@ function seedInitialData() {
     ).run(email, hash, 'YFJ Matrimony Super Admin', 'super_admin');
   }
 
+  // 1b. Seed demo member account if no users exist
+  const userCount = db.prepare('SELECT COUNT(*) as c FROM users').get().c;
+  if (userCount === 0) {
+    const demoPassHash = bcrypt.hashSync(process.env.DEMO_USER_PASSWORD || 'YfjUser@2026', 10);
+    db.prepare(
+      'INSERT INTO users (id, member_id, full_name, email, phone, password_hash, email_verified, phone_verified, verified_badge, plan, status, active) VALUES (?, ?, ?, ?, ?, ?, 1, 1, 1, ?, ?, 1)'
+    ).run('usr-test-001', 'YFJ100001', 'Aarav Sharma', 'testuser@yfjmatrimony.in', '9876543210', demoPassHash, 'gold', 'Active');
+    db.prepare(
+      'INSERT INTO user_profiles (user_id, profile_for, creator_name, gender, dob, height, marital_status, mother_tongue, religion, caste, city, state, country, education, occupation, annual_income, about_me) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    ).run('usr-test-001', 'Myself', 'Aarav Sharma', 'Male', '1996-05-14', '5 ft 10 in', 'Never Married', 'Hindi', 'Hindu', 'Brahmin', 'Hyderabad', 'Telangana', 'India', 'B.Tech Computer Science', 'Software Engineer', '18 LPA', 'Looking for a kind, family-oriented life partner.');
+  }
+
   // 2. Seed all Frontend Sections so Admin Panel controls every single frontend section
   const sections = [
     {
