@@ -41,18 +41,21 @@ const HERO_SLIDES = [
     alt: 'YFJ Matrimony Romantic Couple',
     caption: 'Bringing Hearts Together',
     sub: 'Find Your Perfect Life Partner on YFJ Matrimony',
+    posClass: 'object-[72%_top] lg:object-[85%_top]',
   },
   {
     src: '/assets/wedding-hands.jpg',
     alt: 'Indian Bride and Groom Holding Hands',
     caption: '100% Family-Oriented Matchmaking',
     sub: 'Trusted by Thousands of Families',
+    posClass: 'object-center',
   },
   {
     src: '/assets/couple-portrait.jpg',
     alt: 'Happy Indian Couple - YFJ Matrimony',
     caption: 'Verified Profiles & Real Connections',
     sub: 'Your Family. Your Future. Our Priority.',
+    posClass: 'object-[50%_15%] lg:object-[82%_20%]',
   },
 ];
 
@@ -425,12 +428,12 @@ export const PublicHomeScreen: React.FC = () => {
               src={slide.src}
               alt=""
               aria-hidden="true"
-              className={`absolute inset-0 w-full h-full object-cover object-[75%_top] lg:object-[85%_top] transition-all duration-1000 ease-in-out ${
+              className={`absolute inset-0 w-full h-full object-cover ${slide.posClass} brightness-105 contrast-[1.03] saturate-[1.08] transition-all duration-1000 ease-in-out ${
                 heroSlide === idx ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
               }`}
             />
           ))}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#FFF6F8] via-[#FFF6F8]/82 to-[#FFF6F8]/20 lg:bg-gradient-to-r lg:from-[#FFF6F8] lg:via-[#FFF6F8]/90 lg:to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#FFF6F8]/95 via-[#FFF6F8]/50 to-transparent lg:bg-gradient-to-r lg:from-[#FFF6F8]/90 lg:via-[#FFF6F8]/45 lg:to-transparent" />
         </div>
         {/* Decorative Gold & Crimson Glows */}
         <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#D4A017]/15 blur-3xl" />
