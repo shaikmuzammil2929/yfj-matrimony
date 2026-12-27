@@ -23,7 +23,6 @@ import { BottomNav } from './components/BottomNav';
 import { DesktopSidebar } from './components/DesktopSidebar';
 import { TodayMatchesSwipeModal } from './components/TodayMatchesSwipeModal';
 import { InterestAcceptedModal } from './components/InterestAcceptedModal';
-import { AnnouncementBar, GoldCoinPopup } from './components/GoldCoinBanner';
 import { ScreenName } from './types/matrimony';
 
 const AppRouter: React.FC = () => {
@@ -99,13 +98,11 @@ const AppRouter: React.FC = () => {
           <DesktopSidebar />
         )}
         <div className="flex-1 min-w-0 flex flex-col">
-          {screen !== 'static-page' && <AnnouncementBar />}
           {renderScreen()}
           {screen !== 'auth' && screen !== 'onboarding' && screen !== 'static-page' && <BottomNav />}
         </div>
         <TodayMatchesSwipeModal />
         <InterestAcceptedModal />
-        <GoldCoinPopup />
         <SideDrawer />
       </div>
 

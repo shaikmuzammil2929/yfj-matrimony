@@ -227,18 +227,16 @@ router.post('/register', async (req, res) => {
     return res.status(409).json({ error: 'An account with this mobile number already exists' });
   }
 
-  // Verify OTP if provided
+  // Verify OTP only if explicitly provided (SMTP OTP is optional until configured)
   const otpTarget = otpChannel === 'email' ? cleanEmail : cleanPhone;
   if (otp && otpTarget) {
     if (!verifyOtpForTarget(otpTarget.toLowerCase(), otp, otpToken)) {
       return res.status(400).json({ error: 'Invalid or expired OTP' });
     }
-  } else if (otpTarget && otpChannel === 'email') {
-    return res.status(400).json({ error: 'Please enter the Email OTP sent to your inbox' });
   }
 
   const userId = `usr-${crypto.randomBytes(8).toString('hex')}`;
-  const memberId = `SSM${Math.floor(100000 + Math.random() * 899999)}`;
+  const memberId = `YFJ${Math.floor(100000 + Math.random() * 899999)}`;
   const passwordHash = bcrypt.hashSync(password, 10);
 
   db.prepare(`

@@ -361,21 +361,16 @@ export const AuthScreen: React.FC = () => {
               />
             </div>
 
-            <div>
-              <div className="bg-white rounded-2xl px-4 py-3 border border-pink-100 shadow-xs flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#ec0075] shrink-0" />
-                <input
-                  required
-                  type="email"
-                  placeholder="Email *"
-                  value={regForm.email}
-                  onChange={(e) => setRegForm({ ...regForm, email: e.target.value })}
-                  className="w-full bg-transparent text-sm font-semibold text-[#0c1f57] focus:outline-none"
-                />
-              </div>
-              <p className="text-[11px] font-semibold text-[#ec0075] mt-1 px-1">
-                OTP will be sent to this email address (Gmail inbox)
-              </p>
+            <div className="bg-white rounded-2xl px-4 py-3 border border-pink-100 shadow-xs flex items-center gap-2.5">
+              <Mail className="w-4 h-4 text-[#ec0075] shrink-0" />
+              <input
+                required
+                type="email"
+                placeholder="Email *"
+                value={regForm.email}
+                onChange={(e) => setRegForm({ ...regForm, email: e.target.value })}
+                className="w-full bg-transparent text-sm font-semibold text-[#0c1f57] focus:outline-none"
+              />
             </div>
 
             <div>
@@ -440,48 +435,16 @@ export const AuthScreen: React.FC = () => {
                 className="w-full px-3.5 py-3 bg-transparent text-sm font-semibold text-[#0c1f57] focus:outline-none"
               />
             </div>
-
-            {regOtpSent && (
-              <div className="pt-1">
-                <input
-                  required
-                  maxLength={6}
-                  placeholder="Enter 6-digit Email OTP *"
-                  value={regForm.otp}
-                  onChange={(e) => setRegForm({ ...regForm, otp: e.target.value })}
-                  className="w-full text-center tracking-[0.4em] bg-white rounded-2xl px-4 py-3 border-2 border-[#ec0075]/40 text-base font-extrabold text-[#0c1f57]"
-                />
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={handleSendRegOtp}
-                  className="mt-1.5 text-xs font-bold text-[#ec0075] hover:underline block mx-auto"
-                >
-                  Resend Email OTP
-                </button>
-              </div>
-            )}
           </div>
 
           <div className="space-y-3 pt-4">
-            {!regOtpSent ? (
-              <button
-                type="button"
-                disabled={loading}
-                onClick={handleSendRegOtp}
-                className="w-full bg-sweet-btn text-white font-bold text-sm py-3.5 rounded-full shadow-lg shadow-pink-500/30 flex items-center justify-center gap-2"
-              >
-                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Get Email OTP'}
-              </button>
-            ) : (
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-sweet-btn text-white font-bold text-sm py-3.5 rounded-full shadow-lg shadow-pink-500/30 flex items-center justify-center gap-2"
-              >
-                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Verify Email OTP & Continue'}
-              </button>
-            )}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-yfj-btn text-white font-bold text-sm py-3.5 rounded-full shadow-lg shadow-pink-500/30 flex items-center justify-center gap-2"
+            >
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Create Account & Continue'}
+            </button>
 
             <p className="text-center text-[11px] text-[#0c1f57]/70">
               By registering, I agree to the{' '}
