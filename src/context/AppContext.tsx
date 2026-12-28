@@ -271,9 +271,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [chats]);
   const [plans, setPlans] = useState<SubscriptionPlan[]>(INITIAL_PLANS);
-  const [payments, setPayments] = useState<PaymentRecord[]>(INITIAL_PAYMENTS);
-  const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
-  const [tickets, setTickets] = useState<SupportTicket[]>(INITIAL_TICKETS);
+  const [payments, setPayments] = useState<PaymentRecord[]>([]);
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [tickets, setTickets] = useState<SupportTicket[]>([]);
   const [sections, setSections] = useState<Record<string, { enabled: boolean; fields: Record<string, any> }>>({});
   const [showSwipeModal, setShowSwipeModal] = useState(false);
   const [acceptedPopupMemberId, setAcceptedPopupMemberId] = useState<string | null>(null);

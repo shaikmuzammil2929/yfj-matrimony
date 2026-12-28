@@ -89,9 +89,9 @@ export const PlansOffersTab: React.FC<{
       {/* 4 KPI Cards with Icons */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <MiniKpi icon={<Layers className="w-5 h-5 text-[#ec0075]" />} iconBg="bg-pink-50" label="Active Plans" value={adminPlans.filter((p) => p.active).length} />
-        <MiniKpi icon={<Tag className="w-5 h-5 text-emerald-600" />} iconBg="bg-emerald-50" label="Active Offers" value={offers.filter((o) => o.type === 'Offer').length + 11} />
-        <MiniKpi icon={<Ticket className="w-5 h-5 text-amber-500" />} iconBg="bg-amber-50" label="Coupon Codes" value={offers.filter((o) => o.type === 'Coupon').length + 25} />
-        <MiniKpi icon={<Users className="w-5 h-5 text-purple-600" />} iconBg="bg-purple-50" label="Subscribed Members" value="4,892" />
+        <MiniKpi icon={<Tag className="w-5 h-5 text-emerald-600" />} iconBg="bg-emerald-50" label="Active Offers" value={offers.filter((o) => o.type === 'Offer').length} />
+        <MiniKpi icon={<Ticket className="w-5 h-5 text-amber-500" />} iconBg="bg-amber-50" label="Coupon Codes" value={offers.filter((o) => o.type === 'Coupon').length} />
+        <MiniKpi icon={<Users className="w-5 h-5 text-purple-600" />} iconBg="bg-purple-50" label="Total Plans" value={adminPlans.length} />
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -302,13 +302,13 @@ export const MatchesInterestsTab: React.FC = () => {
         <p className="text-xs text-slate-500">View AI-based matches, sent/received interests and manage match preferences.</p>
       </div>
 
-      {/* 5 KPI Cards with Colored Icons */}
+      {/* 5 KPI Cards with Real Counts */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-        <MiniKpi icon={<Users className="w-5 h-5 text-[#ec0075]" />} iconBg="bg-pink-50" label="Total Members" value={profiles.length + 4880} />
-        <MiniKpi icon={<Heart className="w-5 h-5 text-[#0a4bb5]" />} iconBg="bg-blue-50" label="Total Matches" value="3,468" />
-        <MiniKpi icon={<Send className="w-5 h-5 text-emerald-600" />} iconBg="bg-emerald-50" label="Interests Sent" value={sentReqs.length + 1238} />
-        <MiniKpi icon={<Download className="w-5 h-5 text-amber-500" />} iconBg="bg-amber-50" label="Interests Received" value={receivedReqs.length + 1082} />
-        <MiniKpi icon={<CheckCircle2 className="w-5 h-5 text-purple-600" />} iconBg="bg-purple-50" label="Accepted Interests" value={acceptedReqs.length + 726} />
+        <MiniKpi icon={<Users className="w-5 h-5 text-[#ec0075]" />} iconBg="bg-pink-50" label="Total Members" value={profiles.length} />
+        <MiniKpi icon={<Heart className="w-5 h-5 text-[#0a4bb5]" />} iconBg="bg-blue-50" label="Total Matches" value={profiles.filter((p) => p.status === 'Active').length} />
+        <MiniKpi icon={<Send className="w-5 h-5 text-emerald-600" />} iconBg="bg-emerald-50" label="Interests Sent" value={sentReqs.length} />
+        <MiniKpi icon={<Download className="w-5 h-5 text-amber-500" />} iconBg="bg-amber-50" label="Interests Received" value={receivedReqs.length} />
+        <MiniKpi icon={<CheckCircle2 className="w-5 h-5 text-purple-600" />} iconBg="bg-purple-50" label="Accepted Interests" value={acceptedReqs.length} />
       </div>
 
       {/* Sub-tabs with Icons */}
@@ -475,13 +475,13 @@ export const ProfilesManagementTab: React.FC = () => {
         <p className="text-xs text-slate-500">View, verify, edit and manage member profiles, documents and activities.</p>
       </div>
 
-      {/* 5 KPI Cards with Colored Icons */}
+      {/* 5 KPI Cards with Real Counts */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-        <MiniKpi icon={<Users className="w-5 h-5 text-[#ec0075]" />} iconBg="bg-pink-50" label="Total Profiles" value={(profiles.length + 12528).toLocaleString('en-IN')} />
-        <MiniKpi icon={<BadgeCheck className="w-5 h-5 text-emerald-600" />} iconBg="bg-emerald-50" label="Verified Profiles" value={(profiles.filter((p) => p.verified).length + 11469).toLocaleString('en-IN')} />
-        <MiniKpi icon={<Clock className="w-5 h-5 text-amber-500" />} iconBg="bg-amber-50" label="Pending Verification" value={profiles.filter((p) => p.status === 'Pending Approval').length + 450} />
-        <MiniKpi icon={<XCircle className="w-5 h-5 text-rose-500" />} iconBg="bg-rose-50" label="Blocked Profiles" value={profiles.filter((p) => p.status === 'Blocked').length + 236} />
-        <MiniKpi icon={<Star className="w-5 h-5 text-purple-600" />} iconBg="bg-purple-50" label="Featured Profiles" value={profiles.filter((p) => p.highlighted).length + 370} />
+        <MiniKpi icon={<Users className="w-5 h-5 text-[#ec0075]" />} iconBg="bg-pink-50" label="Total Profiles" value={profiles.length.toLocaleString('en-IN')} />
+        <MiniKpi icon={<BadgeCheck className="w-5 h-5 text-emerald-600" />} iconBg="bg-emerald-50" label="Verified Profiles" value={profiles.filter((p) => p.verified).length.toLocaleString('en-IN')} />
+        <MiniKpi icon={<Clock className="w-5 h-5 text-amber-500" />} iconBg="bg-amber-50" label="Pending Verification" value={profiles.filter((p) => p.status === 'Pending Approval').length} />
+        <MiniKpi icon={<XCircle className="w-5 h-5 text-rose-500" />} iconBg="bg-rose-50" label="Blocked Profiles" value={profiles.filter((p) => p.status === 'Blocked').length} />
+        <MiniKpi icon={<Star className="w-5 h-5 text-purple-600" />} iconBg="bg-purple-50" label="Featured Profiles" value={profiles.filter((p) => p.highlighted).length} />
       </div>
 
       {/* Sub-tabs + Add Profile */}

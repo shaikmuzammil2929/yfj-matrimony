@@ -85,7 +85,7 @@ export const HomeScreen: React.FC = () => {
   const contactQuotaTotal = currentPlan === 'free' ? 10 : activePlanObj.limits.contactViews;
   const contactViewsLeft = Math.max(0, contactQuotaTotal - contactViewsUsed);
   const unreadCount = notifications.filter((n) => !n.read).length;
-  const sentInterestsCount = interests.filter((i) => i.direction === 'sent').length + 10;
+  const sentInterestsCount = interests.filter((i) => i.direction === 'sent').length;
 
   return (
     <div className="flex flex-col min-h-[100dvh] sm:min-h-[780px] bg-gradient-to-b from-[#f3eefc] via-[#fdf4fa] to-[#fae7f5]">

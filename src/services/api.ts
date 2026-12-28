@@ -1,5 +1,6 @@
 const ADMIN_TOKEN_KEY = 'yfj_matrimony_admin_token';
 const USER_TOKEN_KEY = 'yfj_matrimony_user_token';
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
 export function getAdminToken(): string | null {
   return localStorage.getItem(ADMIN_TOKEN_KEY);
@@ -33,7 +34,8 @@ async function request<T>(url: string, options: RequestInit = {}, auth: false | 
     if (token) headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(url, { ...options, headers });
+  const targetUrl = url.startsWith('http') ? url : `${API_BASE}${url}`;
+  const res = await fetch(targetUrl, { ...options, headers });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(data.error || `Request failed (${res.status})`);

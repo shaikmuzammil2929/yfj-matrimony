@@ -605,6 +605,23 @@ function seedInitialData() {
       },
     },
     {
+      section_key: 'public_home',
+      title: 'Public Homepage & Hero Banner',
+      category: 'Public Website',
+      fields: {
+        heroHeading: 'Find Your Perfect Life Partner',
+        heroDescription:
+          'Discover meaningful relationships and begin your beautiful journey with YFJ Matrimony. Trusted by thousands of families, chosen by millions of hearts.',
+        heroBannerUrl: '/assets/hero-couple-main.png',
+        aboutText:
+          'Welcome to YFJ Matrimony – A Trusted Platform for Finding Your Life Partner. At YFJ Matrimony, we believe that marriage is a beautiful bond built on love, trust, understanding, and commitment. Our mission is to help individuals find their perfect life partner and begin a wonderful journey together.',
+        visionText:
+          'Our vision is to become a trusted matrimonial platform that brings people together and helps build happy, loving, and lifelong relationships. We aim to make every marriage journey meaningful by connecting hearts and creating beautiful beginnings.',
+        missionText:
+          'Our mission is to connect individuals and families through a trusted and user-friendly matrimonial platform. We strive to help people find compatible life partners by providing a simple, convenient, and meaningful matchmaking experience built on trust, respect, and shared values.',
+      },
+    },
+    {
       section_key: 'chats_page',
       title: 'Chats & Messaging',
       category: 'Connections',

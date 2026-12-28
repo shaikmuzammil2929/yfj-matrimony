@@ -70,6 +70,15 @@ export const PublicHomeScreen: React.FC = () => {
   } = useApp();
 
   const cms = sections.public_home?.fields || {};
+  const heroSlides = cms.heroBannerUrl
+    ? [
+        {
+          ...HERO_SLIDES[0],
+          src: cms.heroBannerUrl,
+        },
+        ...HERO_SLIDES.slice(1),
+      ]
+    : HERO_SLIDES;
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [heroSlide, setHeroSlide] = useState(0);

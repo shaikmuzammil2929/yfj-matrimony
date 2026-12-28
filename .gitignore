@@ -1,6 +1,9 @@
 node_modules/
 dist/
 .env
+*.pem
+*_accessKeys.csv
+*.csv
 server/data/*.db
 server/data/*.db-shm
 server/data/*.db-wal
