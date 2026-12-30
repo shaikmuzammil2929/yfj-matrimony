@@ -30,7 +30,7 @@ function logEmail(to, subject, template, status, messageId = '', error = '') {
   }
 }
 
-export async function sendMail({ to, subject, html, template = 'general' }) {
+export async function sendMail({ to, subject, html, text, template = 'general' }) {
   const transporter = createTransporter();
   if (!transporter) {
     const errMsg = 'SMTP_USER or SMTP_PASSWORD is not configured';
@@ -38,18 +38,28 @@ export async function sendMail({ to, subject, html, template = 'general' }) {
     throw new Error(errMsg);
   }
 
-  const fromName = process.env.SMTP_FROM_NAME || 'YFJ Matrimony';
-  const fromEmail = process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER;
+  const smtpUser = (process.env.SMTP_USER || '').trim();
+  const fromName = (process.env.SMTP_FROM_NAME || 'YFJ Matrimony').trim();
+  // Align From address with authenticated Gmail user to pass SPF/DKIM and avoid Spam folder
+  const fromEmail = smtpUser.includes('@gmail.com')
+    ? smtpUser
+    : (process.env.SMTP_FROM_EMAIL || smtpUser).trim();
+  const replyTo = (process.env.SMTP_FROM_EMAIL || smtpUser).trim();
 
   try {
     const info = await transporter.sendMail({
       from: `"${fromName}" <${fromEmail}>`,
+      replyTo,
       to,
       subject,
+      text: text || html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
       html,
+      headers: {
+        'X-Auto-Response-Suppress': 'All',
+      },
     });
     logEmail(to, subject, template, 'sent', info.messageId || '');
-    return { ok: true, messageId: info.messageId };
+    return { ok: true, messageId: info.messageId, accepted: info.accepted };
   } catch (err) {
     logEmail(to, subject, template, 'failed', '', err.message);
     throw err;
@@ -57,66 +67,94 @@ export async function sendMail({ to, subject, html, template = 'general' }) {
 }
 
 export async function sendOtpEmail(to, name, otp, purpose = 'Verification') {
-  const subject = `${otp} is your YFJ Matrimony ${purpose} OTP`;
+  const displayName = name || 'Member';
+  const subject = `YFJ Matrimony - Your ${purpose} Code`;
+  const text = [
+    `Hello ${displayName},`,
+    '',
+    `Your YFJ Matrimony ${purpose} code is: ${otp}`,
+    '',
+    'This verification code is valid for 10 minutes. Please do not share it with anyone.',
+    '',
+    'Regards,',
+    'YFJ Matrimony Team',
+  ].join('\n');
+
   const html = `
-    <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 520px; margin: 0 auto; background: #fdf4fa; padding: 24px; border-radius: 20px; border: 1px solid #f5cde3;">
-      <div style="text-align: center; padding-bottom: 16px;">
-        <h1 style="margin: 0; color: #5E0027; font-size: 22px;">YFJ <span style="color: #B8004C;">Matrimony</span></h1>
-        <p style="margin: 4px 0 0; color: #556; font-size: 13px;">Your Family. | Your Future. | Our Priority.</p>
+    <div style="font-family: Arial, Helvetica, sans-serif; max-width: 520px; margin: 0 auto; background: #ffffff; padding: 24px; border: 1px solid #f2d5e0; border-radius: 12px; color: #2d1120;">
+      <div style="border-bottom: 2px solid #b8004c; padding-bottom: 12px; margin-bottom: 18px;">
+        <h2 style="margin: 0; color: #5e0027; font-size: 20px;">YFJ Matrimony</h2>
+        <p style="margin: 4px 0 0; color: #7a1c42; font-size: 12px;">Your Family. | Your Future. | Our Priority.</p>
       </div>
-      <div style="background: #ffffff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 14px rgba(94,0,39,0.06);">
-        <p style="margin: 0 0 12px; color: #5E0027; font-size: 15px;">Hello <strong>${name || 'Member'}</strong>,</p>
-        <p style="margin: 0 0 18px; color: #334155; font-size: 14px; line-height: 1.5;">
-          Use the One-Time Password (OTP) below to complete your <strong>${purpose}</strong> on YFJ Matrimony. This code is valid for 10 minutes.
-        </p>
-        <div style="text-align: center; margin: 20px 0;">
-          <span style="display: inline-block; background: linear-gradient(90deg, #A30043, #D40058); color: #ffffff; font-size: 28px; font-weight: 800; letter-spacing: 8px; padding: 12px 28px; border-radius: 14px;">
-            ${otp}
-          </span>
-        </div>
-        <p style="margin: 0; color: #64748b; font-size: 12px;">If you did not request this OTP, you can safely ignore this email.</p>
+      <p style="margin: 0 0 12px; font-size: 15px;">Hello <strong>${displayName}</strong>,</p>
+      <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: #3d2230;">
+        Please use the verification code below to complete your <strong>${purpose}</strong> on YFJ Matrimony. This code expires in 10 minutes.
+      </p>
+      <div style="background: #fff5f8; border: 1px solid #e9b8ca; border-radius: 10px; padding: 16px; text-align: center; margin: 18px 0;">
+        <span style="font-size: 26px; font-weight: bold; letter-spacing: 6px; color: #b8004c;">${otp}</span>
       </div>
+      <p style="margin: 0; font-size: 12px; color: #6b4b5a;">
+        If you did not request this code, you can safely ignore this email.
+      </p>
+      <p style="margin: 18px 0 0; font-size: 12px; color: #6b4b5a;">
+        Warm regards,<br />YFJ Matrimony Support Team
+      </p>
     </div>
   `;
-  return sendMail({ to, subject, html, template: 'otp' });
+  return sendMail({ to, subject, text, html, template: 'otp' });
 }
 
 export async function sendResetPasswordEmail(to, name, resetUrl) {
-  const subject = 'Reset Your YFJ Matrimony Password';
+  const displayName = name || 'Member';
+  const subject = 'YFJ Matrimony - Password Reset Request';
+  const text = [
+    `Hello ${displayName},`,
+    '',
+    'We received a request to reset your YFJ Matrimony account password.',
+    `Reset your password using this link (valid for 30 minutes): ${resetUrl}`,
+    '',
+    'If you did not request this change, please ignore this email.',
+    '',
+    'Warm regards,',
+    'YFJ Matrimony Support Team',
+  ].join('\n');
+
   const html = `
-    <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 520px; margin: 0 auto; background: #fdf4fa; padding: 24px; border-radius: 20px; border: 1px solid #f5cde3;">
-      <div style="text-align: center; padding-bottom: 16px;">
-        <h1 style="margin: 0; color: #5E0027; font-size: 22px;">YFJ <span style="color: #B8004C;">Matrimony</span></h1>
+    <div style="font-family: Arial, Helvetica, sans-serif; max-width: 520px; margin: 0 auto; background: #ffffff; padding: 24px; border: 1px solid #f2d5e0; border-radius: 12px; color: #2d1120;">
+      <div style="border-bottom: 2px solid #b8004c; padding-bottom: 12px; margin-bottom: 18px;">
+        <h2 style="margin: 0; color: #5e0027; font-size: 20px;">YFJ Matrimony</h2>
+        <p style="margin: 4px 0 0; color: #7a1c42; font-size: 12px;">Your Family. | Your Future. | Our Priority.</p>
       </div>
-      <div style="background: #ffffff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 14px rgba(94,0,39,0.06);">
-        <p style="margin: 0 0 12px; color: #5E0027; font-size: 15px;">Hello <strong>${name || 'Member'}</strong>,</p>
-        <p style="margin: 0 0 18px; color: #334155; font-size: 14px; line-height: 1.5;">
-          We received a request to reset your password. Click the button below to set a new password (this link expires in 30 minutes and can be used once):
-        </p>
-        <div style="text-align: center; margin: 24px 0;">
-          <a href="${resetUrl}" style="display: inline-block; background: linear-gradient(90deg, #A30043, #D40058); color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 700; padding: 13px 28px; border-radius: 999px;">
-            Reset Password
-          </a>
-        </div>
-        <p style="margin: 0 0 8px; color: #64748b; font-size: 12px;">Or copy this link into your browser:</p>
-        <p style="margin: 0; word-break: break-all; color: #0a4bb5; font-size: 12px;">${resetUrl}</p>
+      <p style="margin: 0 0 12px; font-size: 15px;">Hello <strong>${displayName}</strong>,</p>
+      <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: #3d2230;">
+        We received a request to reset your password. Click the button below to choose a new password. This link expires in 30 minutes and can be used once.
+      </p>
+      <div style="text-align: center; margin: 22px 0;">
+        <a href="${resetUrl}" style="display: inline-block; background-color: #b8004c; color: #ffffff; text-decoration: none; font-size: 14px; font-weight: bold; padding: 12px 26px; border-radius: 24px;">
+          Reset Your Password
+        </a>
       </div>
+      <p style="margin: 0; font-size: 12px; color: #6b4b5a;">
+        If you did not request a password reset, no action is needed.
+      </p>
+      <p style="margin: 18px 0 0; font-size: 12px; color: #6b4b5a;">
+        Warm regards,<br />YFJ Matrimony Support Team
+      </p>
     </div>
   `;
-  return sendMail({ to, subject, html, template: 'forgot_password' });
+  return sendMail({ to, subject, text, html, template: 'forgot_password' });
 }
 
 export async function sendWelcomeEmail(to, name, memberId) {
-  const subject = 'Welcome to YFJ Matrimony!';
+  const subject = 'Welcome to YFJ Matrimony';
+  const text = `Welcome ${name}! Your YFJ Matrimony account is ready. Your Member ID is ${memberId}.`;
   const html = `
-    <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 520px; margin: 0 auto; background: #fdf4fa; padding: 24px; border-radius: 20px; border: 1px solid #f5cde3;">
-      <div style="background: #ffffff; padding: 24px; border-radius: 16px;">
-        <h2 style="margin: 0 0 10px; color: #0c1f57;">Welcome, ${name}! 🎉</h2>
-        <p style="color: #334155; font-size: 14px; line-height: 1.5;">
-          Your YFJ Matrimony account is ready. Your Member ID is <strong style="color: #ec0075;">${memberId}</strong>.
-        </p>
-      </div>
+    <div style="font-family: Arial, Helvetica, sans-serif; max-width: 520px; margin: 0 auto; background: #ffffff; padding: 24px; border: 1px solid #f2d5e0; border-radius: 12px; color: #2d1120;">
+      <h2 style="margin: 0 0 10px; color: #5e0027;">Welcome to YFJ Matrimony, ${name}!</h2>
+      <p style="color: #3d2230; font-size: 14px; line-height: 1.5;">
+        Your YFJ Matrimony account is ready. Your Member ID is <strong style="color: #b8004c;">${memberId}</strong>.
+      </p>
     </div>
   `;
-  return sendMail({ to, subject, html, template: 'welcome' });
+  return sendMail({ to, subject, text, html, template: 'welcome' });
 }
