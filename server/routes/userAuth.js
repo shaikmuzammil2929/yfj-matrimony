@@ -548,28 +548,18 @@ router.post('/forgot-password', async (req, res) => {
     req.ip || ''
   );
 
-  const rawToken = jwt.sign(
-    {
-      type: 'password_reset',
-      email: cleanEmail,
-      userId: user?.id || null,
-      jti: crypto.randomBytes(12).toString('hex'),
-    },
-    getJwtSecret(),
-    { expiresIn: '30m' }
-  );
+  // Use a short 32-char hex token in the URL (long JWTs in email links can trigger Gmail spam filters)
+  const rawToken = crypto.randomBytes(16).toString('hex');
   const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
 
-  if (user) {
-    db.prepare(`
-      INSERT INTO password_reset_tokens (id, user_id, email, token_hash, expires_at, used)
-      VALUES (?, ?, ?, ?, ?, 0)
-    `).run(`rst-${Date.now()}`, user.id, cleanEmail, hashValue(rawToken), expiresAt);
-  }
+  db.prepare(`
+    INSERT INTO password_reset_tokens (id, user_id, email, token_hash, expires_at, used)
+    VALUES (?, ?, ?, ?, ?, 0)
+  `).run(`rst-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`, user?.id || '', cleanEmail, hashValue(rawToken), expiresAt);
 
   const origin = req.headers.origin && req.headers.origin !== 'null' ? req.headers.origin : null;
-  const frontendUrl = origin || process.env.FRONTEND_URL || 'https://yfjmatrimony.in';
-  const resetUrl = `${frontendUrl}/?resetToken=${encodeURIComponent(rawToken)}`;
+  const frontendUrl = (origin || process.env.FRONTEND_URL || 'https://yfj-matrimony.vercel.app').replace(/\/+$/, '');
+  const resetUrl = `${frontendUrl}/?resetToken=${rawToken}`;
 
   try {
     await sendResetPasswordEmail(cleanEmail, user?.full_name || cleanEmail.split('@')[0], resetUrl);
