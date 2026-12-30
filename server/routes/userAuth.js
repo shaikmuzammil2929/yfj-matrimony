@@ -413,7 +413,9 @@ router.get('/google-oauth-start', (req, res) => {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   if (!clientId) return res.status(500).send('Google OAuth not configured');
   const isApp = req.query.app === '1';
-  const redirectUri = 'https://yfjmatrimony.in/api/user/auth/google-callback';
+  const proto = (req.headers['x-forwarded-proto'] || req.protocol || 'https').toString().split(',')[0];
+  const host = (req.headers['x-forwarded-host'] || req.headers.host || 'yfj-matrimony.vercel.app').toString().split(',')[0];
+  const redirectUri = `${proto}://${host}/api/user/auth/google-callback`;
   const params = new URLSearchParams({
     client_id: clientId,
     redirect_uri: redirectUri,
@@ -428,8 +430,12 @@ router.get('/google-oauth-start', (req, res) => {
 router.get('/google-callback', async (req, res) => {
   const { code, state } = req.query;
   const appSuffix = state === 'app' ? 'app=1&' : '';
+  const proto = (req.headers['x-forwarded-proto'] || req.protocol || 'https').toString().split(',')[0];
+  const host = (req.headers['x-forwarded-host'] || req.headers.host || 'yfj-matrimony.vercel.app').toString().split(',')[0];
+  const originBase = (process.env.FRONTEND_URL || `${proto}://${host}`).replace(/\/+$/, '');
+  const redirectUri = `${proto}://${host}/api/user/auth/google-callback`;
   if (!code) {
-    return res.redirect(`https://yfjmatrimony.in/?${appSuffix}googleError=missing_code`);
+    return res.redirect(`${originBase}/?${appSuffix}googleError=missing_code`);
   }
   try {
     const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
@@ -439,18 +445,18 @@ router.get('/google-callback', async (req, res) => {
         code: String(code),
         client_id: process.env.GOOGLE_CLIENT_ID || '',
         client_secret: process.env.GOOGLE_CLIENT_SECRET || '',
-        redirect_uri: 'https://yfjmatrimony.in/api/user/auth/google-callback',
+        redirect_uri: redirectUri,
         grant_type: 'authorization_code',
       }),
     });
     const tokenData = await tokenRes.json();
     if (!tokenRes.ok || !tokenData.id_token) {
-      return res.redirect(`https://yfjmatrimony.in/?${appSuffix}googleError=token_exchange_failed`);
+      return res.redirect(`${originBase}/?${appSuffix}googleError=token_exchange_failed`);
     }
     const verifyRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(tokenData.id_token)}`);
     const info = await verifyRes.json();
     if (!verifyRes.ok || !info.sub || !info.email) {
-      return res.redirect(`https://yfjmatrimony.in/?${appSuffix}googleError=invalid_token`);
+      return res.redirect(`${originBase}/?${appSuffix}googleError=invalid_token`);
     }
     const email = info.email.toLowerCase();
     let user = db.prepare('SELECT * FROM users WHERE google_id = ? OR LOWER(email) = ?').get(info.sub, email);
@@ -466,14 +472,14 @@ router.get('/google-callback', async (req, res) => {
       sendWelcomeEmail(email, user.full_name, memberId).catch(() => {});
       logAudit(email, 'GOOGLE_REGISTER', memberId, 'Signed up with Google OAuth');
     } else {
-      if (!user.active) return res.redirect(`https://yfjmatrimony.in/?${appSuffix}googleError=account_deactivated`);
+      if (!user.active) return res.redirect(`${originBase}/?${appSuffix}googleError=account_deactivated`);
       db.prepare('UPDATE users SET google_id = COALESCE(google_id, ?), email_verified = 1 WHERE id = ?').run(info.sub, user.id);
       logAudit(email, 'GOOGLE_LOGIN', user.member_id, 'Signed in with Google OAuth');
     }
     const { token } = createSession(user, req, true);
-    res.redirect(`https://yfjmatrimony.in/?${appSuffix}googleToken=${encodeURIComponent(token)}`);
+    res.redirect(`${originBase}/?${appSuffix}googleToken=${encodeURIComponent(token)}`);
   } catch {
-    res.redirect(`https://yfjmatrimony.in/?${appSuffix}googleError=auth_failed`);
+    res.redirect(`${originBase}/?${appSuffix}googleError=auth_failed`);
   }
 });
 
