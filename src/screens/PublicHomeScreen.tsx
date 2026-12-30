@@ -65,6 +65,7 @@ export const PublicHomeScreen: React.FC = () => {
     isAuthenticated,
     platformSettings,
     sections,
+    plans,
     setFilters,
     showToast,
   } = useApp();
@@ -209,11 +210,22 @@ export const PublicHomeScreen: React.FC = () => {
     }
   };
 
-  const handleNewsletter = (e: React.FormEvent) => {
+  const handleNewsletter = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newsletterEmail.trim()) return;
-    showToast('Subscribed to YFJ Matrimony updates!');
-    setNewsletterEmail('');
+    try {
+      await api.submitPublicContact({
+        name: 'Newsletter Subscriber',
+        mobile: '',
+        email: newsletterEmail.trim(),
+        subject: 'Newsletter Subscription',
+        message: `Subscribed ${newsletterEmail.trim()} to YFJ Matrimony updates.`,
+      });
+      showToast('Subscribed to YFJ Matrimony updates!');
+      setNewsletterEmail('');
+    } catch (err: any) {
+      showToast(err.message || 'Could not subscribe right now.');
+    }
   };
 
   const heroHeading = cms.heroHeading || 'Find Your Perfect Life Partner';
@@ -862,6 +874,56 @@ export const PublicHomeScreen: React.FC = () => {
       </section>
       )}
 
+      {/* LIVE MEMBERSHIP PLANS FROM DATABASE (Home & Services) */}
+      {(activePage === 'home' || activePage === 'services') && plans.length > 0 && (
+      <section className="reveal-section py-14 sm:py-16 px-4 sm:px-6 bg-yfj-canvas border-t border-pink-100">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#B8004C]">Membership Plans</span>
+            <h2 className="font-serif-brand text-2xl sm:text-4xl font-extrabold text-[#5E0027] mt-1">
+              Choose a Plan That Suits Your Journey
+            </h2>
+            <p className="text-sm text-[#4A1D33]/75 mt-2">
+              Transparent plans managed live from our platform — start free or unlock full messaging &amp; contact access.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {plans.filter((p) => p.active).map((plan) => (
+              <div
+                key={plan.id}
+                className={`rounded-2xl p-5 bg-white border flex flex-col justify-between transition hover:shadow-lg ${
+                  plan.mostPopular ? 'border-[#B8004C] ring-2 ring-[#B8004C]/15 shadow-md' : 'border-pink-100 shadow-xs'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-bold text-base text-[#5E0027]">{plan.name}</h3>
+                    {plan.mostPopular && (
+                      <span className="px-2 py-0.5 rounded-full bg-yfj-btn text-white text-[10px] font-extrabold">
+                        Popular
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-2xl font-extrabold text-[#B8004C] mt-2">
+                    {plan.price === 0 ? 'Free' : `₹${Number(plan.price).toLocaleString('en-IN')}`}
+                  </p>
+                  <p className="text-[11px] font-semibold text-[#4A1D33]/65">{plan.validityLabel}</p>
+                  <p className="text-xs text-[#4A1D33]/80 mt-2.5 leading-relaxed">{plan.description}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate(isAuthenticated ? 'subscriptions' : 'auth')}
+                  className="mt-5 w-full py-2.5 rounded-full bg-yfj-btn text-white text-xs font-extrabold shadow-xs hover:shadow-md transition"
+                >
+                  {plan.price === 0 ? 'Get Started Free' : 'Choose Plan'}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      )}
+
       {/* HOW IT WORKS / PROFILE REGISTRATION STEPS */}
       {(activePage === 'home' || activePage === 'registration') && (
       <section id="how-it-works" className="reveal-section py-14 sm:py-18 px-4 sm:px-6 bg-yfj-canvas border-y border-pink-100">
@@ -1140,6 +1202,7 @@ export const PublicHomeScreen: React.FC = () => {
             <button type="button" onClick={() => navigate('static-page', { staticSlug: 'terms' })} className="block hover:text-[#F3D06B]">Terms &amp; Conditions</button>
             <button type="button" onClick={() => navigate('static-page', { staticSlug: 'refund-policy' })} className="block hover:text-[#F3D06B]">Refund Policy</button>
             <button type="button" onClick={() => navigate('static-page', { staticSlug: 'safety-guidelines' })} className="block hover:text-[#F3D06B]">Safety Guidelines</button>
+            <button type="button" onClick={() => navigate('admin')} className="block hover:text-[#F3D06B]">Admin / Staff Portal</button>
           </div>
 
           <div className="space-y-3 text-xs">

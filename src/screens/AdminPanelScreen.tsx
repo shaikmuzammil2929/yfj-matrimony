@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Eye, EyeOff, Lock } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, Loader2, Lock } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { api, getAdminToken, setAdminToken } from '../services/api';
 import { AdminLayout, AdminNavId } from './admin/AdminLayout';
@@ -36,6 +36,7 @@ export const AdminPanelScreen: React.FC = () => {
   const [loginPassword, setLoginPassword] = useState('');
   const [showAdminPass, setShowAdminPass] = useState(false);
   const [loginError, setLoginError] = useState('');
+  const [loggingIn, setLoggingIn] = useState(false);
 
   const [activeTab, setActiveTab] = useState<AdminNavId>('dashboard');
   const [globalSearch, setGlobalSearch] = useState('');
@@ -114,6 +115,7 @@ export const AdminPanelScreen: React.FC = () => {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError('');
+    setLoggingIn(true);
     try {
       const res =
         loginMode === 'staff'
@@ -128,6 +130,8 @@ export const AdminPanelScreen: React.FC = () => {
       loadAllAdminData();
     } catch (err: any) {
       setLoginError(err.message || 'Invalid credentials');
+    } finally {
+      setLoggingIn(false);
     }
   };
 
@@ -143,8 +147,9 @@ export const AdminPanelScreen: React.FC = () => {
 
   if (authChecking) {
     return (
-      <div className="min-h-[100dvh] flex items-center justify-center bg-[#f4f6fb] text-sm font-bold text-[#5E0027]">
-        Verifying Admin Session...
+      <div className="min-h-[100dvh] flex items-center justify-center bg-[#FFF9FA] text-sm font-bold text-[#5E0027] gap-2">
+        <Loader2 className="w-4 h-4 animate-spin text-[#B8004C]" />
+        <span>Verifying Admin Session...</span>
       </div>
     );
   }
@@ -230,9 +235,11 @@ export const AdminPanelScreen: React.FC = () => {
             </div>
             <button
               type="submit"
-              className="w-full bg-yfj-btn text-white font-bold py-3 rounded-full shadow-lg shadow-pink-500/25"
+              disabled={loggingIn}
+              className="w-full bg-yfj-btn text-white font-bold py-3 rounded-full shadow-lg shadow-pink-500/25 flex items-center justify-center gap-2 disabled:opacity-70 transition"
             >
-              {loginMode === 'staff' ? 'Sign In as Staff' : 'Sign In to Admin Panel'}
+              {loggingIn && <Loader2 className="w-4 h-4 animate-spin" />}
+              <span>{loggingIn ? 'Signing in...' : loginMode === 'staff' ? 'Sign In as Staff' : 'Sign In to Admin Panel'}</span>
             </button>
           </form>
         </div>

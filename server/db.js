@@ -496,7 +496,30 @@ function seedInitialData() {
     ).run(email, hash, 'YFJ Matrimony Super Admin', 'super_admin');
   }
 
-  // 1b. Seed demo member account if no users exist
+  // 1b. Seed default built-in Staff user if none exists
+  const staffCount = db.prepare('SELECT COUNT(*) as c FROM staff_members').get().c;
+  if (staffCount === 0) {
+    const staffEmail = process.env.STAFF_EMAIL || 'staff@yfjmatrimony.in';
+    const staffPass = process.env.STAFF_PASSWORD || 'YfjStaff@2026';
+    const staffHash = bcrypt.hashSync(staffPass, 10);
+    db.prepare(
+      `INSERT INTO staff_members (id, full_name, email, phone, username, password_hash, designation, department, permissions_json, responsibilities, active)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`
+    ).run(
+      'staff-default-001',
+      'YFJ Support Staff',
+      staffEmail,
+      '7036228278',
+      'staff',
+      staffHash,
+      'Senior Matchmaking Executive',
+      'Operations & Support',
+      JSON.stringify(['dashboard', 'members', 'profile-approval', 'support', 'notifications']),
+      'Profile verification, member support, and inquiry management'
+    );
+  }
+
+  // 1c. Seed demo member account if no users exist
   const userCount = db.prepare('SELECT COUNT(*) as c FROM users').get().c;
   if (userCount === 0) {
     const demoPassHash = bcrypt.hashSync(process.env.DEMO_USER_PASSWORD || 'YfjUser@2026', 10);
