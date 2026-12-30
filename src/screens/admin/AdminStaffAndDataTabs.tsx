@@ -175,8 +175,8 @@ export const StaffTab: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-extrabold text-[#0c1f57]">STAFF Management</h1>
-          <p className="text-xs font-medium text-[#0c1f57]/65">
+          <h1 className="text-xl font-extrabold text-[#5E0027]">STAFF Management</h1>
+          <p className="text-xs font-medium text-[#5E0027]/65">
             Create staff login credentials, assign role-based permissions, and monitor staff access.
           </p>
         </div>
@@ -186,7 +186,7 @@ export const StaffTab: React.FC = () => {
             resetForm();
             setShowForm(true);
           }}
-          className="bg-sweet-btn text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-md flex items-center gap-1.5"
+          className="bg-yfj-btn text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-md flex items-center gap-1.5"
         >
           <UserPlus className="w-4 h-4" /> Add Staff
         </button>
@@ -196,7 +196,7 @@ export const StaffTab: React.FC = () => {
       <div className="grid grid-cols-3 gap-3">
         <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs">
           <p className="text-xs font-semibold text-slate-500">Total Staff</p>
-          <p className="text-2xl font-extrabold text-[#0c1f57] mt-1">{staffList.length}</p>
+          <p className="text-2xl font-extrabold text-[#5E0027] mt-1">{staffList.length}</p>
         </div>
         <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs">
           <p className="text-xs font-semibold text-slate-500">Active Staff</p>
@@ -219,13 +219,13 @@ export const StaffTab: React.FC = () => {
         ) : staffList.length === 0 ? (
           <div className="p-8 text-center">
             <Users className="w-10 h-10 text-pink-300 mx-auto mb-2" />
-            <p className="text-sm font-extrabold text-[#0c1f57]">No staff accounts yet</p>
+            <p className="text-sm font-extrabold text-[#5E0027]">No staff accounts yet</p>
             <p className="text-xs text-slate-500 mt-1">Click &quot;Add Staff&quot; to create a role-restricted staff login.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-[#0c1f57]/70 font-bold border-b border-slate-100">
+              <thead className="bg-slate-50 text-[#5E0027]/70 font-bold border-b border-slate-100">
                 <tr>
                   <th className="p-3.5">Staff Member</th>
                   <th className="p-3.5">Username / Contact</th>
@@ -240,22 +240,22 @@ export const StaffTab: React.FC = () => {
                 {staffList.map((s) => (
                   <tr key={s.id} className="hover:bg-pink-50/20">
                     <td className="p-3.5">
-                      <div className="font-extrabold text-[#0c1f57]">{s.fullName}</div>
+                      <div className="font-extrabold text-[#5E0027]">{s.fullName}</div>
                       <div className="text-[10px] text-slate-400">Created: {String(s.createdAt).slice(0, 10)}</div>
                     </td>
                     <td className="p-3.5">
-                      <div className="font-bold text-[#ec0075]">@{s.username}</div>
+                      <div className="font-bold text-[#B8004C]">@{s.username}</div>
                       <div className="text-[11px] text-slate-600">{s.email}</div>
                       {s.phone && <div className="text-[10px] text-slate-400">{s.phone}</div>}
                     </td>
                     <td className="p-3.5">
-                      <div className="font-bold text-[#0c1f57]">{s.designation}</div>
+                      <div className="font-bold text-[#5E0027]">{s.designation}</div>
                       <div className="text-[11px] text-slate-500">{s.department}</div>
                     </td>
                     <td className="p-3.5">
                       <div className="flex flex-wrap gap-1 max-w-[200px]">
                         {(s.permissions || []).map((p: string) => (
-                          <span key={p} className="px-2 py-0.5 rounded-full bg-blue-50 text-[#0a4bb5] text-[10px] font-bold">
+                          <span key={p} className="px-2 py-0.5 rounded-full bg-blue-50 text-[#8C0039] text-[10px] font-bold">
                             {p}
                           </span>
                         ))}
@@ -279,7 +279,7 @@ export const StaffTab: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setViewStaff(s)}
-                        className="p-1.5 rounded-lg bg-slate-100 text-[#0c1f57] hover:bg-slate-200"
+                        className="p-1.5 rounded-lg bg-slate-100 text-[#5E0027] hover:bg-slate-200"
                         title="View Staff"
                       >
                         <Eye className="w-3.5 h-3.5" />
@@ -287,7 +287,7 @@ export const StaffTab: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleEdit(s)}
-                        className="p-1.5 rounded-lg bg-pink-50 text-[#ec0075] hover:bg-pink-100"
+                        className="p-1.5 rounded-lg bg-pink-50 text-[#B8004C] hover:bg-pink-100"
                         title="Edit Staff"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -311,13 +311,13 @@ export const StaffTab: React.FC = () => {
 
       {/* Add / Edit Staff Modal */}
       {showForm && (
-        <div className="fixed inset-0 z-50 bg-[#0c1f57]/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#5E0027]/45 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleSubmit}
             className="bg-white w-full max-w-lg rounded-3xl p-6 shadow-2xl border border-pink-100 space-y-3 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-extrabold text-[#0c1f57]">
+              <h2 className="text-base font-extrabold text-[#5E0027]">
                 {editingId ? 'Edit Staff Account' : 'Create Staff Account'}
               </h2>
               <button type="button" onClick={() => setShowForm(false)} className="p-1 rounded-full hover:bg-slate-100">
@@ -331,7 +331,7 @@ export const StaffTab: React.FC = () => {
                 placeholder="Full Name *"
                 value={form.fullName}
                 onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                className="border border-slate-200 rounded-xl px-3 py-2.5 font-semibold"
+                className="border border-pink-100 rounded-xl px-3 py-2.5 font-semibold"
               />
               <input
                 required
@@ -339,7 +339,7 @@ export const StaffTab: React.FC = () => {
                 placeholder="Username *"
                 value={form.username}
                 onChange={(e) => setForm({ ...form, username: e.target.value })}
-                className="border border-slate-200 rounded-xl px-3 py-2.5 font-semibold disabled:bg-slate-100"
+                className="border border-pink-100 rounded-xl px-3 py-2.5 font-semibold disabled:bg-slate-100"
               />
               <input
                 required
@@ -347,24 +347,24 @@ export const StaffTab: React.FC = () => {
                 placeholder="Email Address *"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="border border-slate-200 rounded-xl px-3 py-2.5 font-semibold"
+                className="border border-pink-100 rounded-xl px-3 py-2.5 font-semibold"
               />
               <input
                 placeholder="Mobile Number"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="border border-slate-200 rounded-xl px-3 py-2.5 font-semibold"
+                className="border border-pink-100 rounded-xl px-3 py-2.5 font-semibold"
               />
               <input
                 placeholder="Designation"
                 value={form.designation}
                 onChange={(e) => setForm({ ...form, designation: e.target.value })}
-                className="border border-slate-200 rounded-xl px-3 py-2.5 font-semibold"
+                className="border border-pink-100 rounded-xl px-3 py-2.5 font-semibold"
               />
               <select
                 value={form.department}
                 onChange={(e) => setForm({ ...form, department: e.target.value })}
-                className="border border-slate-200 rounded-xl px-3 py-2.5 font-semibold"
+                className="border border-pink-100 rounded-xl px-3 py-2.5 font-semibold"
               >
                 {['Operations', 'Verification', 'Customer Support', 'Billing & Subscriptions', 'Trust & Safety'].map((d) => (
                   <option key={d} value={d}>{d}</option>
@@ -380,7 +380,7 @@ export const StaffTab: React.FC = () => {
                   placeholder={editingId ? 'New Password (optional)' : 'Password *'}
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  className="w-full border border-slate-200 rounded-xl px-3 py-2.5 pr-8 font-semibold"
+                  className="w-full border border-pink-100 rounded-xl px-3 py-2.5 pr-8 font-semibold"
                 />
                 <button
                   type="button"
@@ -397,7 +397,7 @@ export const StaffTab: React.FC = () => {
                   placeholder="Confirm Password"
                   value={form.confirmPassword}
                   onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
-                  className="w-full border border-slate-200 rounded-xl px-3 py-2.5 pr-8 font-semibold"
+                  className="w-full border border-pink-100 rounded-xl px-3 py-2.5 pr-8 font-semibold"
                 />
                 <button
                   type="button"
@@ -410,20 +410,20 @@ export const StaffTab: React.FC = () => {
             </div>
 
             <div>
-              <p className="text-xs font-extrabold text-[#0c1f57] mb-1.5">
+              <p className="text-xs font-extrabold text-[#5E0027] mb-1.5">
                 Assigned Permissions (Restricted RBAC)
               </p>
               <div className="grid grid-cols-2 gap-1.5">
                 {STAFF_PERMISSION_OPTIONS.map((perm) => (
                   <label
                     key={perm.id}
-                    className="flex items-center gap-2 text-xs font-semibold text-[#0c1f57] bg-slate-50 px-2.5 py-1.5 rounded-lg cursor-pointer"
+                    className="flex items-center gap-2 text-xs font-semibold text-[#5E0027] bg-slate-50 px-2.5 py-1.5 rounded-lg cursor-pointer"
                   >
                     <input
                       type="checkbox"
                       checked={form.permissions.includes(perm.id)}
                       onChange={() => togglePerm(perm.id)}
-                      className="accent-[#ec0075]"
+                      className="accent-[#B8004C]"
                     />
                     <span>{perm.label}</span>
                   </label>
@@ -436,20 +436,20 @@ export const StaffTab: React.FC = () => {
               placeholder="Assigned Responsibilities..."
               value={form.responsibilities}
               onChange={(e) => setForm({ ...form, responsibilities: e.target.value })}
-              className="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold"
+              className="w-full border border-pink-100 rounded-xl px-3 py-2 text-xs font-semibold"
             />
 
-            <label className="flex items-center gap-2 text-xs font-bold text-[#0c1f57]">
+            <label className="flex items-center gap-2 text-xs font-bold text-[#5E0027]">
               <input
                 type="checkbox"
                 checked={form.active}
                 onChange={(e) => setForm({ ...form, active: e.target.checked })}
-                className="accent-[#ec0075]"
+                className="accent-[#B8004C]"
               />
               Account Active
             </label>
 
-            <button type="submit" className="w-full bg-sweet-btn text-white font-bold text-sm py-3 rounded-full shadow-lg">
+            <button type="submit" className="w-full bg-yfj-btn text-white font-bold text-sm py-3 rounded-full shadow-lg">
               {editingId ? 'Save Staff Changes' : 'Create Staff Account'}
             </button>
           </form>
@@ -458,10 +458,10 @@ export const StaffTab: React.FC = () => {
 
       {/* View Staff Modal */}
       {viewStaff && (
-        <div className="fixed inset-0 z-50 bg-[#0c1f57]/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#5E0027]/45 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-3 text-xs">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-[#0c1f57]">Staff Profile</h3>
+              <h3 className="text-base font-extrabold text-[#5E0027]">Staff Profile</h3>
               <button type="button" onClick={() => setViewStaff(null)}><X className="w-4 h-4" /></button>
             </div>
             <div className="space-y-1.5 bg-slate-50 p-3.5 rounded-2xl">
@@ -543,39 +543,39 @@ export const ReligionsCastesTab: React.FC = () => {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-extrabold text-[#0c1f57]">Religions, Castes &amp; Database Maintenance</h1>
-        <p className="text-xs font-medium text-[#0c1f57]/65">
+        <h1 className="text-xl font-extrabold text-[#5E0027]">Religions, Castes &amp; Database Maintenance</h1>
+        <p className="text-xs font-medium text-[#5E0027]/65">
           Dynamically manage religion &amp; caste lists used by the matching algorithm and run safe database backups.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <form onSubmit={handleAddReligion} className="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs space-y-3">
-          <h2 className="text-sm font-extrabold text-[#0c1f57] flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-[#ec0075]" /> Add Religion
+          <h2 className="text-sm font-extrabold text-[#5E0027] flex items-center gap-1.5">
+            <Sparkles className="w-4 h-4 text-[#B8004C]" /> Add Religion
           </h2>
           <div className="flex gap-2">
             <input
               value={newReligion}
               onChange={(e) => setNewReligion(e.target.value)}
               placeholder="e.g., Zoroastrian"
-              className="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold"
+              className="flex-1 border border-pink-100 rounded-xl px-3 py-2 text-xs font-semibold"
             />
-            <button type="submit" className="bg-sweet-btn text-white text-xs font-bold px-4 rounded-xl flex items-center gap-1">
+            <button type="submit" className="bg-yfj-btn text-white text-xs font-bold px-4 rounded-xl flex items-center gap-1">
               <Plus className="w-3.5 h-3.5" /> Add
             </button>
           </div>
         </form>
 
         <form onSubmit={handleAddCaste} className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-xs space-y-3">
-          <h2 className="text-sm font-extrabold text-[#0c1f57] flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-[#ec0075]" /> Add Caste to Religion
+          <h2 className="text-sm font-extrabold text-[#5E0027] flex items-center gap-1.5">
+            <ShieldCheck className="w-4 h-4 text-[#B8004C]" /> Add Caste to Religion
           </h2>
           <div className="flex flex-col sm:flex-row gap-2">
             <select
               value={selectedRelId}
               onChange={(e) => setSelectedRelId(e.target.value)}
-              className="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold"
+              className="w-full sm:w-auto border border-pink-100 rounded-xl px-3 py-2 text-xs font-bold"
             >
               {religions.map((r) => (
                 <option key={r.id} value={r.id}>{r.name}</option>
@@ -586,9 +586,9 @@ export const ReligionsCastesTab: React.FC = () => {
                 value={newCaste}
                 onChange={(e) => setNewCaste(e.target.value)}
                 placeholder="Caste name"
-                className="flex-1 min-w-0 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold"
+                className="flex-1 min-w-0 border border-pink-100 rounded-xl px-3 py-2 text-xs font-semibold"
               />
-              <button type="submit" className="bg-sweet-btn text-white text-xs font-bold px-4 py-2 rounded-xl shrink-0">
+              <button type="submit" className="bg-yfj-btn text-white text-xs font-bold px-4 py-2 rounded-xl shrink-0">
                 Add
               </button>
             </div>
@@ -599,13 +599,13 @@ export const ReligionsCastesTab: React.FC = () => {
       {activeRel && (
         <div className="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-extrabold text-[#0c1f57]">
+            <h3 className="text-sm font-extrabold text-[#5E0027]">
               Castes under {activeRel.name} ({activeRel.castes.length})
             </h3>
           </div>
           <div className="flex flex-wrap gap-2">
             {activeRel.castes.map((c) => (
-              <span key={c.id} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 text-[#0c1f57] text-xs font-bold border border-pink-100">
+              <span key={c.id} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 text-[#5E0027] text-xs font-bold border border-pink-100">
                 {c.name}
                 <button
                   type="button"
@@ -627,15 +627,15 @@ export const ReligionsCastesTab: React.FC = () => {
       {/* Database Backup & Safe Dummy Cleanup */}
       <div className="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="text-sm font-extrabold text-[#0c1f57] flex items-center gap-1.5">
-            <Database className="w-4 h-4 text-[#0a4bb5] shrink-0" /> Database Backup &amp; Safe Dummy Cleanup
+          <h3 className="text-sm font-extrabold text-[#5E0027] flex items-center gap-1.5">
+            <Database className="w-4 h-4 text-[#8C0039] shrink-0" /> Database Backup &amp; Safe Dummy Cleanup
           </h3>
           <p className="text-xs text-slate-500 mt-1 leading-relaxed">
             Creates a reversible snapshot in SQLite before cleaning test/dev placeholder rows. Genuine users and paid transactions are never deleted.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-2 shrink-0 w-full sm:w-auto">
-          <button type="button" onClick={handleBackup} className="w-full sm:w-auto px-4 py-2.5 rounded-full bg-blue-50 text-[#0a4bb5] text-xs font-bold text-center whitespace-nowrap">
+          <button type="button" onClick={handleBackup} className="w-full sm:w-auto px-4 py-2.5 rounded-full bg-blue-50 text-[#8C0039] text-xs font-bold text-center whitespace-nowrap">
             Create DB Backup
           </button>
           <button type="button" onClick={handleCleanup} className="w-full sm:w-auto px-4 py-2.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold text-center whitespace-nowrap">

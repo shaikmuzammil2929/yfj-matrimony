@@ -143,7 +143,7 @@ export const AdminPanelScreen: React.FC = () => {
 
   if (authChecking) {
     return (
-      <div className="min-h-[100dvh] flex items-center justify-center bg-[#f4f6fb] text-sm font-bold text-[#0c1f57]">
+      <div className="min-h-[100dvh] flex items-center justify-center bg-[#f4f6fb] text-sm font-bold text-[#5E0027]">
         Verifying Admin Session...
       </div>
     );
@@ -205,11 +205,11 @@ export const AdminPanelScreen: React.FC = () => {
                 onChange={(e) => setLoginEmail(e.target.value)}
                 placeholder={loginMode === 'staff' ? 'Enter staff username or email' : 'Enter admin email'}
                 required
-                className="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:border-[#ec0075]"
+                className="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-pink-100 text-sm font-semibold focus:outline-none focus:border-[#B8004C]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#0c1f57]/75">Password</label>
+              <label className="text-xs font-bold text-[#5E0027]/75">Password</label>
               <div className="relative mt-1">
                 <input
                   type={showAdminPass ? 'text' : 'password'}
@@ -217,12 +217,12 @@ export const AdminPanelScreen: React.FC = () => {
                   onChange={(e) => setLoginPassword(e.target.value)}
                   placeholder="Enter password"
                   required
-                  className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:border-[#ec0075]"
+                  className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-pink-100 text-sm font-semibold focus:outline-none focus:border-[#B8004C]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowAdminPass((s) => !s)}
-                  className="absolute right-3 top-3 text-slate-400 hover:text-[#ec0075]"
+                  className="absolute right-3 top-3 text-slate-400 hover:text-[#B8004C]"
                 >
                   {showAdminPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -230,7 +230,7 @@ export const AdminPanelScreen: React.FC = () => {
             </div>
             <button
               type="submit"
-              className="w-full bg-sweet-btn text-white font-bold py-3 rounded-full shadow-lg shadow-pink-500/25"
+              className="w-full bg-yfj-btn text-white font-bold py-3 rounded-full shadow-lg shadow-pink-500/25"
             >
               {loginMode === 'staff' ? 'Sign In as Staff' : 'Sign In to Admin Panel'}
             </button>
@@ -253,7 +253,7 @@ export const AdminPanelScreen: React.FC = () => {
     >
       {adminUser.role === 'staff' && !(adminUser.permissions || []).includes(activeTab) ? (
         <div className="bg-white rounded-3xl p-8 text-center border border-pink-100 shadow-sm space-y-2">
-          <p className="text-base font-extrabold text-[#0c1f57]">Access Restricted</p>
+          <p className="text-base font-extrabold text-[#5E0027]">Access Restricted</p>
           <p className="text-xs text-slate-500">
             Your staff role does not have permission to access this module.
           </p>

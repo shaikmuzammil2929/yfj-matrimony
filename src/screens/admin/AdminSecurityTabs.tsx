@@ -139,8 +139,8 @@ export const RolesPermissionsTab: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-lg font-extrabold text-[#0c1f57] flex items-center gap-2">
-            <Shield className="w-5 h-5 text-[#0a4bb5]" /> Roles &amp; Permissions
+          <h2 className="text-lg font-extrabold text-[#5E0027] flex items-center gap-2">
+            <Shield className="w-5 h-5 text-[#8C0039]" /> Roles &amp; Permissions
           </h2>
           <p className="text-xs text-slate-500">Manage administrator roles, permissions and staff access</p>
         </div>
@@ -149,8 +149,8 @@ export const RolesPermissionsTab: React.FC = () => {
 
       {/* 4 Top KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <RoleKpi icon={<Crown className="w-5 h-5 text-[#0a4bb5]" />} bg="bg-blue-50" title="Super Admin" value="1" sub="Full System Access" />
-        <RoleKpi icon={<Users className="w-5 h-5 text-[#0a4bb5]" />} bg="bg-sky-50" title="Staff Members" value={staffMembers.length + 4} sub="With Limited Access" />
+        <RoleKpi icon={<Crown className="w-5 h-5 text-[#8C0039]" />} bg="bg-blue-50" title="Super Admin" value="1" sub="Full System Access" />
+        <RoleKpi icon={<Users className="w-5 h-5 text-[#8C0039]" />} bg="bg-sky-50" title="Staff Members" value={staffMembers.length + 4} sub="With Limited Access" />
         <RoleKpi icon={<KeyRound className="w-5 h-5 text-purple-600" />} bg="bg-purple-50" title="Roles" value={roles.length} sub="Configured Roles" />
         <RoleKpi icon={<Lock className="w-5 h-5 text-emerald-600" />} bg="bg-emerald-50" title="Total Permissions" value="28" sub="System Permissions" />
       </div>
@@ -158,8 +158,8 @@ export const RolesPermissionsTab: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Left: Role Hierarchy & Quick Actions */}
         <div className="lg:col-span-4 space-y-4">
-          <div className="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
-            <h3 className="text-sm font-extrabold text-[#0c1f57]">Role Hierarchy</h3>
+          <div className="bg-white rounded-2xl p-4 border border-pink-100 space-y-3">
+            <h3 className="text-sm font-extrabold text-[#5E0027]">Role Hierarchy</h3>
             {[
               { title: 'Super Admin', lvl: 'Level 1', desc: 'Full control over the entire system', icon: Crown, cls: 'bg-amber-50 text-amber-600' },
               { title: 'Admin', lvl: 'Level 2', desc: 'Manage modules & team', icon: Users, cls: 'bg-emerald-50 text-emerald-600' },
@@ -173,8 +173,8 @@ export const RolesPermissionsTab: React.FC = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold text-[#0c1f57]">{item.title}</span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#0a4bb5]">{item.lvl}</span>
+                      <span className="text-xs font-extrabold text-[#5E0027]">{item.title}</span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#8C0039]">{item.lvl}</span>
                     </div>
                     <p className="text-[11px] text-slate-500 mt-0.5">{item.desc}</p>
                   </div>
@@ -183,19 +183,19 @@ export const RolesPermissionsTab: React.FC = () => {
             })}
           </div>
 
-          <div className="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5">
-            <h3 className="text-sm font-extrabold text-[#0c1f57]">⚡ Quick Actions</h3>
-            <button onClick={() => setShowAddRole(true)} className="w-full py-2.5 rounded-xl bg-[#0a4bb5] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow">
+          <div className="bg-white rounded-2xl p-4 border border-pink-100 space-y-2.5">
+            <h3 className="text-sm font-extrabold text-[#5E0027]">⚡ Quick Actions</h3>
+            <button onClick={() => setShowAddRole(true)} className="w-full py-2.5 rounded-xl bg-[#8C0039] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow">
               <Plus className="w-4 h-4" /> Create Role
             </button>
-            <button onClick={() => setSubTab('users')} className="w-full py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[#0c1f57] text-xs font-bold flex items-center justify-center gap-1.5">
-              <UserPlus className="w-4 h-4 text-[#0a4bb5]" /> Add Staff Member
+            <button onClick={() => setSubTab('users')} className="w-full py-2.5 rounded-xl bg-slate-50 border border-pink-100 text-[#5E0027] text-xs font-bold flex items-center justify-center gap-1.5">
+              <UserPlus className="w-4 h-4 text-[#8C0039]" /> Add Staff Member
             </button>
-            <button onClick={() => setSubTab('permissions')} className="w-full py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[#0c1f57] text-xs font-bold flex items-center justify-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#0a4bb5]" /> Manage Permissions
+            <button onClick={() => setSubTab('permissions')} className="w-full py-2.5 rounded-xl bg-slate-50 border border-pink-100 text-[#5E0027] text-xs font-bold flex items-center justify-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-[#8C0039]" /> Manage Permissions
             </button>
-            <button onClick={() => setSubTab('logs')} className="w-full py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[#0c1f57] text-xs font-bold flex items-center justify-center gap-1.5">
-              <FileText className="w-4 h-4 text-[#0a4bb5]" /> Access Logs
+            <button onClick={() => setSubTab('logs')} className="w-full py-2.5 rounded-xl bg-slate-50 border border-pink-100 text-[#5E0027] text-xs font-bold flex items-center justify-center gap-1.5">
+              <FileText className="w-4 h-4 text-[#8C0039]" /> Access Logs
             </button>
           </div>
         </div>
@@ -217,7 +217,7 @@ export const RolesPermissionsTab: React.FC = () => {
                   key={t.id}
                   onClick={() => setSubTab(t.id)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 ${
-                    subTab === t.id ? 'bg-[#0a4bb5] text-white shadow' : 'bg-white text-[#0c1f57] border border-slate-200'
+                    subTab === t.id ? 'bg-[#8C0039] text-white shadow' : 'bg-white text-[#5E0027] border border-pink-100'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -230,24 +230,24 @@ export const RolesPermissionsTab: React.FC = () => {
           {(subTab === 'roles' || subTab === 'permissions') && (
             <>
               {subTab === 'roles' && (
-                <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+                <div className="bg-white rounded-2xl border border-pink-100 overflow-x-auto">
                   <div className="p-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 className="text-sm font-extrabold text-[#0c1f57]">Roles Management</h3>
+                      <h3 className="text-sm font-extrabold text-[#5E0027]">Roles Management</h3>
                       <p className="text-[11px] text-slate-500">Create and manage admin roles with specific permissions</p>
                     </div>
                     <div className="flex gap-2">
-                      <div className="flex items-center bg-slate-50 rounded-xl px-3 py-1.5 border border-slate-200">
+                      <div className="flex items-center bg-slate-50 rounded-xl px-3 py-1.5 border border-pink-100">
                         <Search className="w-3.5 h-3.5 text-slate-400 mr-1.5" />
                         <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search roles..." className="text-xs bg-transparent focus:outline-none w-28 sm:w-36" />
                       </div>
-                      <button onClick={() => setShowAddRole(true)} className="px-3 py-1.5 rounded-xl bg-[#0a4bb5] text-white text-xs font-bold flex items-center gap-1">
+                      <button onClick={() => setShowAddRole(true)} className="px-3 py-1.5 rounded-xl bg-[#8C0039] text-white text-xs font-bold flex items-center gap-1">
                         <Plus className="w-3.5 h-3.5" /> Add Role
                       </button>
                     </div>
                   </div>
                   <table className="w-full text-left text-xs min-w-[640px]">
-                    <thead className="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                    <thead className="bg-slate-50 text-slate-500 font-bold border-b border-pink-100">
                       <tr>
                         <th className="p-3">#</th>
                         <th className="p-3">Role Name</th>
@@ -265,7 +265,7 @@ export const RolesPermissionsTab: React.FC = () => {
                           <tr key={r.id}>
                             <td className="p-3 font-bold">{i + 1}</td>
                             <td className="p-3">
-                              <div className="font-extrabold text-[#0c1f57]">{r.name}</div>
+                              <div className="font-extrabold text-[#5E0027]">{r.name}</div>
                               <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 font-bold">{r.badge}</span>
                             </td>
                             <td className="p-3 text-slate-600 max-w-[200px]">{r.description}</td>
@@ -273,7 +273,7 @@ export const RolesPermissionsTab: React.FC = () => {
                             <td className="p-3">
                               <div className="w-32">
                                 <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-                                  <div className="h-full bg-[#0a4bb5] rounded-full" style={{ width: `${pct}%` }} />
+                                  <div className="h-full bg-[#8C0039] rounded-full" style={{ width: `${pct}%` }} />
                                 </div>
                                 <div className="text-[10px] text-slate-500 mt-0.5">{r.permCount} / 28 ({pct}%)</div>
                               </div>
@@ -287,7 +287,7 @@ export const RolesPermissionsTab: React.FC = () => {
                               </button>
                             </td>
                             <td className="p-3 text-right space-x-1">
-                              <button onClick={() => setSelectedRoleId(r.id)} className="p-1.5 rounded-lg bg-blue-50 text-[#0a4bb5]">
+                              <button onClick={() => setSelectedRoleId(r.id)} className="p-1.5 rounded-lg bg-blue-50 text-[#8C0039]">
                                 <Edit3 className="w-3.5 h-3.5" />
                               </button>
                               {r.id !== 'role-super' && (
@@ -305,15 +305,15 @@ export const RolesPermissionsTab: React.FC = () => {
               )}
 
               {/* Permission Management Checkboxes */}
-              <div className="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+              <div className="bg-white rounded-2xl p-4 border border-pink-100 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-sm font-extrabold text-[#0c1f57]">Permission Management</h3>
+                    <h3 className="text-sm font-extrabold text-[#5E0027]">Permission Management</h3>
                     <p className="text-[11px] text-slate-500">Define and assign permissions for the selected role</p>
                   </div>
                   <div className="flex items-center gap-2 text-xs">
                     <span className="font-bold text-slate-500">Select Role:</span>
-                    <select value={selectedRole.id} onChange={(e) => setSelectedRoleId(e.target.value)} className="px-3 py-1.5 rounded-xl border border-slate-200 font-bold text-[#0c1f57]">
+                    <select value={selectedRole.id} onChange={(e) => setSelectedRoleId(e.target.value)} className="px-3 py-1.5 rounded-xl border border-pink-100 font-bold text-[#5E0027]">
                       {roles.map((r) => (
                         <option key={r.id} value={r.id}>{r.name}</option>
                       ))}
@@ -329,11 +329,11 @@ export const RolesPermissionsTab: React.FC = () => {
                         key={perm}
                         onClick={() => togglePerm(perm)}
                         className={`p-2.5 rounded-xl border flex items-center justify-between cursor-pointer text-xs font-bold transition ${
-                          checked ? 'bg-blue-50/50 border-blue-200 text-[#0c1f57]' : 'bg-slate-50 border-slate-200 text-slate-500'
+                          checked ? 'bg-blue-50/50 border-blue-200 text-[#5E0027]' : 'bg-slate-50 border-pink-100 text-slate-500'
                         }`}
                       >
                         <span>{perm}</span>
-                        <span className={`w-4 h-4 rounded flex items-center justify-center ${checked ? 'bg-[#0a4bb5] text-white' : 'bg-white border border-slate-300'}`}>
+                        <span className={`w-4 h-4 rounded flex items-center justify-center ${checked ? 'bg-[#8C0039] text-white' : 'bg-white border border-slate-300'}`}>
                           {checked && <Check className="w-3 h-3 stroke-[3]" />}
                         </span>
                       </label>
@@ -345,17 +345,17 @@ export const RolesPermissionsTab: React.FC = () => {
           )}
 
           {subTab === 'users' && (
-            <div className="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
-              <h3 className="text-sm font-extrabold text-[#0c1f57]">Staff &amp; Admin Access</h3>
+            <div className="bg-white rounded-2xl p-4 border border-pink-100 space-y-3">
+              <h3 className="text-sm font-extrabold text-[#5E0027]">Staff &amp; Admin Access</h3>
               <div className="divide-y divide-slate-100">
                 {staffMembers.map((s) => (
                   <div key={s.id} className="py-2.5 flex items-center justify-between text-xs">
                     <div>
-                      <div className="font-extrabold text-[#0c1f57]">{s.name}</div>
+                      <div className="font-extrabold text-[#5E0027]">{s.name}</div>
                       <div className="text-slate-500">{s.email}</div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0a4bb5] font-bold">{s.role}</span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#8C0039] font-bold">{s.role}</span>
                       <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px]">{s.status}</span>
                     </div>
                   </div>
@@ -365,8 +365,8 @@ export const RolesPermissionsTab: React.FC = () => {
           )}
 
           {subTab === 'logs' && (
-            <div className="bg-white rounded-2xl p-4 border border-slate-200 space-y-2 text-xs">
-              <h3 className="text-sm font-extrabold text-[#0c1f57]">Role &amp; Access Logs</h3>
+            <div className="bg-white rounded-2xl p-4 border border-pink-100 space-y-2 text-xs">
+              <h3 className="text-sm font-extrabold text-[#5E0027]">Role &amp; Access Logs</h3>
               <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">Super Admin updated Admin role permissions • Just now</div>
               <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">Support Staff logged in from Hyderabad • Today, 10:12 AM</div>
             </div>
@@ -399,12 +399,12 @@ export const RolesPermissionsTab: React.FC = () => {
             className="bg-white rounded-3xl p-5 w-full max-w-md space-y-3 shadow-2xl"
           >
             <div className="flex justify-between items-center">
-              <h3 className="text-base font-extrabold text-[#0c1f57]">Create New Role</h3>
+              <h3 className="text-base font-extrabold text-[#5E0027]">Create New Role</h3>
               <button type="button" onClick={() => setShowAddRole(false)}><X className="w-5 h-5 text-slate-400" /></button>
             </div>
-            <input required placeholder="Role Name (e.g. Verification Officer)" value={newRole.name} onChange={(e) => setNewRole({ ...newRole, name: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
-            <input placeholder="Description" value={newRole.description} onChange={(e) => setNewRole({ ...newRole, description: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
-            <button type="submit" className="w-full bg-[#0a4bb5] text-white font-bold py-2.5 rounded-full text-xs">Create Role</button>
+            <input required placeholder="Role Name (e.g. Verification Officer)" value={newRole.name} onChange={(e) => setNewRole({ ...newRole, name: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-pink-100 text-xs font-semibold" />
+            <input placeholder="Description" value={newRole.description} onChange={(e) => setNewRole({ ...newRole, description: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-pink-100 text-xs font-semibold" />
+            <button type="submit" className="w-full bg-[#8C0039] text-white font-bold py-2.5 rounded-full text-xs">Create Role</button>
           </form>
         </div>
       )}
@@ -479,17 +479,17 @@ export const FraudDetectionTab: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-lg font-extrabold text-[#0c1f57]">Fraud &amp; Detection — Report Management</h2>
+          <h2 className="text-lg font-extrabold text-[#5E0027]">Fraud &amp; Detection — Report Management</h2>
           <p className="text-xs text-slate-500">Investigate user-submitted profile reports, Red Flags, and enforcement actions.</p>
         </div>
-        <button onClick={loadReports} className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-[#0c1f57] flex items-center gap-1.5">
+        <button onClick={loadReports} className="px-3.5 py-2 rounded-xl bg-white border border-pink-100 text-xs font-bold text-[#5E0027] flex items-center gap-1.5">
           <RefreshCw className="w-3.5 h-3.5" /> Refresh
         </button>
       </div>
 
       {/* 6 KPI Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <RoleKpi icon={<ShieldAlert className="w-5 h-5 text-[#0c1f57]" />} bg="bg-slate-100" title="Total Reports" value={`${counts.total}`} sub="All Submissions" />
+        <RoleKpi icon={<ShieldAlert className="w-5 h-5 text-[#5E0027]" />} bg="bg-slate-100" title="Total Reports" value={`${counts.total}`} sub="All Submissions" />
         <RoleKpi icon={<AlertTriangle className="w-5 h-5 text-rose-600" />} bg="bg-rose-50" title="New Reports" value={`${counts.newReports}`} sub="Pending Triage" />
         <RoleKpi icon={<Eye className="w-5 h-5 text-amber-500" />} bg="bg-amber-50" title="Under Review" value={`${counts.underReview}`} sub="Investigating" />
         <RoleKpi icon={<ShieldBan className="w-5 h-5 text-red-600" />} bg="bg-red-50" title="Red Flagged" value={`${counts.redFlagged}`} sub="High Priority" />
@@ -498,7 +498,7 @@ export const FraudDetectionTab: React.FC = () => {
       </div>
 
       {/* Reports Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-pink-100 overflow-x-auto">
         <div className="p-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             {(['all', 'New', 'Under Review', 'Red Flagged', 'Resolved', 'Rejected'] as const).map((t) => (
@@ -506,7 +506,7 @@ export const FraudDetectionTab: React.FC = () => {
                 key={t}
                 onClick={() => setStatusFilter(t)}
                 className={`px-3 py-1 rounded-lg text-[11px] font-bold ${
-                  statusFilter === t ? 'bg-[#0a4bb5] text-white' : 'bg-slate-100 text-slate-600'
+                  statusFilter === t ? 'bg-[#8C0039] text-white' : 'bg-slate-100 text-slate-600'
                 }`}
               >
                 {t === 'all' ? `All (${reports.length})` : t}
@@ -517,12 +517,12 @@ export const FraudDetectionTab: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search Report ID, User, Reason..."
-            className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs"
+            className="px-3 py-1.5 rounded-lg border border-pink-100 text-xs"
           />
         </div>
 
         <table className="w-full text-left text-xs min-w-[880px]">
-          <thead className="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+          <thead className="bg-slate-50 text-slate-500 font-bold border-b border-pink-100">
             <tr>
               <th className="p-3">Report ID</th>
               <th className="p-3">Reported User</th>
@@ -542,14 +542,14 @@ export const FraudDetectionTab: React.FC = () => {
             ) : (
               filtered.map((r) => (
                 <tr key={r.id}>
-                  <td className="p-3 font-extrabold text-[#0a4bb5]">{r.id}</td>
+                  <td className="p-3 font-extrabold text-[#8C0039]">{r.id}</td>
                   <td className="p-3">
-                    <div className="font-extrabold text-[#0c1f57]">{r.reported_user_name || 'Member'}</div>
+                    <div className="font-extrabold text-[#5E0027]">{r.reported_user_name || 'Member'}</div>
                     <div className="text-[10px] text-slate-500">{r.reported_member_id || r.reported_user_id}</div>
                   </td>
                   <td className="p-3 text-slate-600 font-mono text-[10px]">{r.reporter_id}</td>
                   <td className="p-3 max-w-[240px]">
-                    <div className="font-bold text-[#0c1f57]">{r.reason}</div>
+                    <div className="font-bold text-[#5E0027]">{r.reason}</div>
                     <div className="text-[10px] text-slate-500 truncate">{r.description}</div>
                   </td>
                   <td className="p-3">
@@ -573,7 +573,7 @@ export const FraudDetectionTab: React.FC = () => {
                   <td className="p-3 text-right">
                     <button
                       onClick={() => { setReviewing(r); setAdminNotes(r.admin_notes || ''); }}
-                      className="px-3 py-1 rounded-lg bg-[#0a4bb5] text-white text-xs font-bold"
+                      className="px-3 py-1 rounded-lg bg-[#8C0039] text-white text-xs font-bold"
                     >
                       View Full Report
                     </button>
@@ -587,8 +587,8 @@ export const FraudDetectionTab: React.FC = () => {
 
       {/* Audit History */}
       {auditLogs.length > 0 && (
-        <div className="bg-white rounded-2xl p-4 border border-slate-200 space-y-2">
-          <h3 className="text-xs font-extrabold uppercase text-[#0c1f57]">Fraud Investigation Audit History</h3>
+        <div className="bg-white rounded-2xl p-4 border border-pink-100 space-y-2">
+          <h3 className="text-xs font-extrabold uppercase text-[#5E0027]">Fraud Investigation Audit History</h3>
           <div className="max-h-36 overflow-y-auto space-y-1 text-[11px]">
             {auditLogs.map((a) => (
               <div key={a.id} className="p-2 rounded-lg bg-slate-50 flex justify-between gap-2">
@@ -604,7 +604,7 @@ export const FraudDetectionTab: React.FC = () => {
         <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl p-5 w-full max-w-lg space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center">
-              <h3 className="text-base font-extrabold text-[#0c1f57]">Report Investigation: {reviewing.id}</h3>
+              <h3 className="text-base font-extrabold text-[#5E0027]">Report Investigation: {reviewing.id}</h3>
               <button onClick={() => setReviewing(null)}><X className="w-5 h-5 text-slate-400" /></button>
             </div>
             <div className="bg-slate-50 rounded-2xl p-3 text-xs space-y-1">
@@ -612,7 +612,7 @@ export const FraudDetectionTab: React.FC = () => {
               <p><strong>Reporter ID:</strong> {reviewing.reporter_id}</p>
               <p><strong>Reason:</strong> {reviewing.reason}</p>
               <p><strong>Description:</strong> {reviewing.description}</p>
-              {reviewing.evidence_url && <p><strong>Evidence:</strong> <span className="text-[#0a4bb5] break-all">{reviewing.evidence_url}</span></p>}
+              {reviewing.evidence_url && <p><strong>Evidence:</strong> <span className="text-[#8C0039] break-all">{reviewing.evidence_url}</span></p>}
               <p><strong>Status:</strong> {reviewing.status} • <strong>Red Flag:</strong> {reviewing.red_flag ? 'Yes' : 'No'}</p>
             </div>
             <div>
@@ -622,7 +622,7 @@ export const FraudDetectionTab: React.FC = () => {
                 value={adminNotes}
                 onChange={(e) => setAdminNotes(e.target.value)}
                 placeholder="Add investigation notes..."
-                className="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 text-xs"
+                className="w-full mt-1 px-3 py-2 rounded-xl border border-pink-100 text-xs"
               />
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 text-[11px] font-bold">
@@ -636,7 +636,7 @@ export const FraudDetectionTab: React.FC = () => {
               >
                 {reviewing.red_flag ? 'Remove Red Flag' : 'Apply Red Flag'}
               </button>
-              <button onClick={() => handleAction(reviewing.id, 'save_notes')} className="py-2 rounded-xl bg-blue-50 text-[#0a4bb5] border border-blue-200">Save Notes</button>
+              <button onClick={() => handleAction(reviewing.id, 'save_notes')} className="py-2 rounded-xl bg-blue-50 text-[#8C0039] border border-blue-200">Save Notes</button>
               <button onClick={() => handleAction(reviewing.id, 'suspend_profile')} className="py-2 rounded-xl bg-orange-600 text-white">Suspend Profile</button>
               <button onClick={() => handleAction(reviewing.id, 'block_user')} className="py-2 rounded-xl bg-rose-600 text-white">Block User</button>
             </div>
@@ -729,14 +729,14 @@ export const ProfileApprovalTab: React.FC<{
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-lg font-extrabold text-[#0c1f57] flex items-center gap-2">
-          <Users className="w-5 h-5 text-[#0a4bb5]" /> Profile Approval
+        <h2 className="text-lg font-extrabold text-[#5E0027] flex items-center gap-2">
+          <Users className="w-5 h-5 text-[#8C0039]" /> Profile Approval
         </h2>
       </div>
 
       {/* 4 Top KPI Cards (Real Zeroed DB Counts) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <RoleKpi icon={<Users className="w-5 h-5 text-[#0a4bb5]" />} bg="bg-blue-50" title="Pending Approval" value={queue.filter((q) => q.status === 'Pending').length} sub="Verification Queue" />
+        <RoleKpi icon={<Users className="w-5 h-5 text-[#8C0039]" />} bg="bg-blue-50" title="Pending Approval" value={queue.filter((q) => q.status === 'Pending').length} sub="Verification Queue" />
         <RoleKpi icon={<CheckCircle2 className="w-5 h-5 text-emerald-600" />} bg="bg-emerald-50" title="Approved" value={queue.filter((q) => q.status === 'Approved').length} sub="Live on Website" />
         <RoleKpi icon={<XCircle className="w-5 h-5 text-rose-600" />} bg="bg-rose-50" title="Rejected" value={queue.filter((q) => q.status === 'Rejected').length} sub="Declined Profiles" />
         <RoleKpi icon={<Users className="w-5 h-5 text-purple-600" />} bg="bg-purple-50" title="Total Members" value={queue.length} sub="All Profiles" />
@@ -744,10 +744,10 @@ export const ProfileApprovalTab: React.FC<{
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Left: Pending Profiles Queue */}
-        <div className="lg:col-span-5 bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+        <div className="lg:col-span-5 bg-white rounded-2xl p-4 border border-pink-100 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-extrabold text-[#0c1f57]">Pending Profiles ({queue.length})</h3>
-            <span className="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-slate-200">Newest First</span>
+            <h3 className="text-sm font-extrabold text-[#5E0027]">Pending Profiles ({queue.length})</h3>
+            <span className="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-pink-100">Newest First</span>
           </div>
 
           <div className="space-y-2">
@@ -759,7 +759,7 @@ export const ProfileApprovalTab: React.FC<{
                   key={item.id}
                   onClick={() => setSelectedQueueId(item.id)}
                   className={`p-2.5 rounded-xl border flex items-center gap-2.5 cursor-pointer transition ${
-                    isSelected ? 'border-[#0a4bb5] bg-blue-50/40' : 'border-slate-100 hover:bg-slate-50'
+                    isSelected ? 'border-[#8C0039] bg-blue-50/40' : 'border-slate-100 hover:bg-slate-50'
                   }`}
                 >
                   <input
@@ -771,7 +771,7 @@ export const ProfileApprovalTab: React.FC<{
                         prev.includes(item.id) ? prev.filter((x) => x !== item.id) : [...prev, item.id]
                       )
                     }
-                    className="accent-[#0a4bb5]"
+                    className="accent-[#8C0039]"
                   />
                   <img src={item.photo} alt={item.name} className="w-11 h-11 rounded-xl object-cover shrink-0" />
                   <div className="flex-1 min-w-0">
@@ -783,7 +783,7 @@ export const ProfileApprovalTab: React.FC<{
                         {item.status}
                       </span>
                     </div>
-                    <div className="text-xs font-extrabold text-[#0c1f57] truncate">{item.name}</div>
+                    <div className="text-xs font-extrabold text-[#5E0027] truncate">{item.name}</div>
                     <div className="text-[10px] text-slate-500 truncate">{item.age} Yrs • {item.gender} • {item.city.split(',')[0]}</div>
                   </div>
                 </div>
@@ -794,7 +794,7 @@ export const ProfileApprovalTab: React.FC<{
           <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-bold text-slate-500">{selectedIds.length} selected</span>
             <div className="flex gap-1.5">
-              <button onClick={() => handleAction('Approved')} className="px-3 py-1.5 rounded-lg bg-[#0a4bb5] text-white font-bold">
+              <button onClick={() => handleAction('Approved')} className="px-3 py-1.5 rounded-lg bg-[#8C0039] text-white font-bold">
                 ✓ Approve
               </button>
               <button onClick={() => handleAction('Rejected')} className="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold">
@@ -805,11 +805,11 @@ export const ProfileApprovalTab: React.FC<{
         </div>
 
         {/* Right: Profile Preview & Action */}
-        <div className="lg:col-span-7 bg-white rounded-2xl p-4 border border-slate-200 space-y-4">
+        <div className="lg:col-span-7 bg-white rounded-2xl p-4 border border-pink-100 space-y-4">
           {active && (
             <>
               <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <h3 className="text-sm font-extrabold text-[#0c1f57]">Profile Preview</h3>
+                <h3 className="text-sm font-extrabold text-[#5E0027]">Profile Preview</h3>
                 <span className="text-xs font-bold text-slate-500">Profile ID: {active.id}</span>
               </div>
 
@@ -819,7 +819,7 @@ export const ProfileApprovalTab: React.FC<{
                 </div>
                 <div className="md:col-span-5 text-xs space-y-1">
                   <div className="flex items-center gap-2">
-                    <h4 className="text-base font-extrabold text-[#0c1f57]">{active.name}</h4>
+                    <h4 className="text-base font-extrabold text-[#5E0027]">{active.name}</h4>
                     <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold">{active.status}</span>
                   </div>
                   <p className="text-slate-500">{active.age} Years • {active.gender} • {active.city}</p>
@@ -828,7 +828,7 @@ export const ProfileApprovalTab: React.FC<{
                   <p><strong>Religion / Caste:</strong> {active.religion} • {active.caste}</p>
                 </div>
                 <div className="md:col-span-3 bg-slate-50 rounded-xl p-2.5 border border-slate-100 text-[11px] space-y-1">
-                  <div className="font-extrabold text-[#0c1f57]">Verification</div>
+                  <div className="font-extrabold text-[#5E0027]">Verification</div>
                   <div className="text-emerald-600 font-semibold">✓ Mobile Verified</div>
                   <div className="text-emerald-600 font-semibold">✓ Email Verified</div>
                   <div className="text-amber-600 font-semibold">○ ID Proof Pending</div>
@@ -849,7 +849,7 @@ export const ProfileApprovalTab: React.FC<{
                     key={t.id}
                     onClick={() => setPreviewTab(t.id)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold ${
-                      previewTab === t.id ? 'bg-[#0a4bb5] text-white' : 'bg-slate-100 text-[#0c1f57]'
+                      previewTab === t.id ? 'bg-[#8C0039] text-white' : 'bg-slate-100 text-[#5E0027]'
                     }`}
                   >
                     {t.label}
@@ -860,13 +860,13 @@ export const ProfileApprovalTab: React.FC<{
               {/* Action on Profile */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-50 rounded-2xl p-3 border border-slate-100">
                 <div className="text-xs space-y-1.5">
-                  <div className="font-extrabold text-[#0c1f57]">About</div>
+                  <div className="font-extrabold text-[#5E0027]">About</div>
                   <p className="text-slate-600">Family-oriented professional who values relationships and mutual respect.</p>
-                  <div className="font-extrabold text-[#0c1f57] pt-1">Preferences</div>
+                  <div className="font-extrabold text-[#5E0027] pt-1">Preferences</div>
                   <p className="text-slate-600">Age: 27–32 Yrs | Any Graduate | Telangana / AP</p>
                 </div>
                 <div className="space-y-2">
-                  <div className="text-xs font-extrabold text-[#0c1f57]">Action on Profile</div>
+                  <div className="text-xs font-extrabold text-[#5E0027]">Action on Profile</div>
                   <div className="grid grid-cols-2 gap-2">
                     <button onClick={() => handleAction('Approved')} className="py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">
                       ✓ Approve Profile
@@ -875,25 +875,25 @@ export const ProfileApprovalTab: React.FC<{
                       ✕ Reject Profile
                     </button>
                   </div>
-                  <select value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} className="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold bg-white">
+                  <select value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} className="w-full px-2.5 py-1.5 rounded-xl border border-pink-100 text-xs font-semibold bg-white">
                     <option>Select Reason</option>
                     <option>Blurry / Invalid Photo</option>
                     <option>Incomplete ID Proof</option>
                     <option>Duplicate Profile</option>
                   </select>
-                  <input value={rejectNote} onChange={(e) => setRejectNote(e.target.value)} placeholder="Add specific reason (optional)..." className="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs bg-white" />
+                  <input value={rejectNote} onChange={(e) => setRejectNote(e.target.value)} placeholder="Add specific reason (optional)..." className="w-full px-2.5 py-1.5 rounded-xl border border-pink-100 text-xs bg-white" />
                 </div>
               </div>
 
               {/* Audit History */}
               <div className="space-y-1.5">
-                <h4 className="text-xs font-extrabold text-[#0c1f57]">Audit History</h4>
+                <h4 className="text-xs font-extrabold text-[#5E0027]">Audit History</h4>
                 <div className="divide-y divide-slate-100 text-[11px] bg-slate-50 rounded-xl px-3">
                   {auditHistory.map((h, i) => (
                     <div key={i} className="py-2 flex flex-wrap justify-between gap-2">
                       <span className="text-slate-500">{h.time}</span>
-                      <span className="font-bold text-[#0a4bb5]">{h.action}</span>
-                      <span className="text-[#0c1f57]">{h.by}</span>
+                      <span className="font-bold text-[#8C0039]">{h.action}</span>
+                      <span className="text-[#5E0027]">{h.by}</span>
                       <span className="text-slate-500">{h.remarks}</span>
                     </div>
                   ))}
@@ -905,14 +905,14 @@ export const ProfileApprovalTab: React.FC<{
       </div>
 
       {/* ID Proof & Age Verification Queue */}
-      <div className="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+      <div className="bg-white rounded-2xl p-4 border border-pink-100 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-extrabold text-[#0c1f57]">ID Proof &amp; Age Verification Queue ({idVerifications.length})</h3>
+          <h3 className="text-sm font-extrabold text-[#5E0027]">ID Proof &amp; Age Verification Queue ({idVerifications.length})</h3>
           <input
             value={idRejectReason}
             onChange={(e) => setIdRejectReason(e.target.value)}
             placeholder="Rejection reason (if rejecting)"
-            className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold w-64"
+            className="px-3 py-1.5 rounded-xl border border-pink-100 text-xs font-semibold w-64"
           />
         </div>
         {idVerifications.length === 0 ? (
@@ -922,10 +922,10 @@ export const ProfileApprovalTab: React.FC<{
             {idVerifications.map((v) => (
               <div key={v.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div>
-                  <span className="font-extrabold text-[#0c1f57]">{v.full_name || 'Member'}</span>
+                  <span className="font-extrabold text-[#5E0027]">{v.full_name || 'Member'}</span>
                   <span className="text-slate-500 ml-2">{v.member_id} • {v.doc_type} {v.doc_number_last4 ? `(****${v.doc_number_last4})` : ''}</span>
                   {v.doc_url && (
-                    <a href={v.doc_url} target="_blank" rel="noreferrer" className="ml-2 text-[#0a4bb5] underline font-bold">
+                    <a href={v.doc_url} target="_blank" rel="noreferrer" className="ml-2 text-[#8C0039] underline font-bold">
                       View Document
                     </a>
                   )}
@@ -961,11 +961,11 @@ const RoleKpi: React.FC<{ icon: React.ReactNode; bg: string; title: string; valu
   value,
   sub,
 }) => (
-  <div className="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-2xs flex items-center gap-3">
+  <div className="bg-white rounded-2xl p-3.5 border border-pink-100/80 shadow-2xs flex items-center gap-3">
     <div className={`w-11 h-11 rounded-2xl ${bg} flex items-center justify-center shrink-0`}>{icon}</div>
     <div className="min-w-0">
       <div className="text-[11px] font-bold text-slate-500 truncate">{title}</div>
-      <div className="text-lg font-extrabold text-[#0c1f57] leading-tight">{value}</div>
+      <div className="text-lg font-extrabold text-[#5E0027] leading-tight">{value}</div>
       <div className="text-[10px] font-semibold text-emerald-600 truncate">{sub}</div>
     </div>
   </div>
