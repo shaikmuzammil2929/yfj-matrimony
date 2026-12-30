@@ -5,7 +5,7 @@ function createTransporter() {
   const host = (process.env.SMTP_HOST || 'smtp.gmail.com').trim();
   const port = Number(process.env.SMTP_PORT) || 465;
   const user = (process.env.SMTP_USER || '').trim();
-  const pass = (process.env.SMTP_PASSWORD || '').trim();
+  const pass = (process.env.SMTP_PASSWORD || '').replace(/\s+/g, '').trim();
 
   if (!user || !pass) {
     return null;
@@ -61,16 +61,16 @@ export async function sendOtpEmail(to, name, otp, purpose = 'Verification') {
   const html = `
     <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 520px; margin: 0 auto; background: #fdf4fa; padding: 24px; border-radius: 20px; border: 1px solid #f5cde3;">
       <div style="text-align: center; padding-bottom: 16px;">
-        <h1 style="margin: 0; color: #0c1f57; font-size: 22px;">YFJ Matrimony <span style="color: #ec0075;">Matrimony</span></h1>
-        <p style="margin: 4px 0 0; color: #556; font-size: 13px;">Find Your Perfect Life Partner</p>
+        <h1 style="margin: 0; color: #5E0027; font-size: 22px;">YFJ <span style="color: #B8004C;">Matrimony</span></h1>
+        <p style="margin: 4px 0 0; color: #556; font-size: 13px;">Your Family. | Your Future. | Our Priority.</p>
       </div>
-      <div style="background: #ffffff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 14px rgba(12,31,87,0.06);">
-        <p style="margin: 0 0 12px; color: #0c1f57; font-size: 15px;">Hello <strong>${name || 'Member'}</strong>,</p>
+      <div style="background: #ffffff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 14px rgba(94,0,39,0.06);">
+        <p style="margin: 0 0 12px; color: #5E0027; font-size: 15px;">Hello <strong>${name || 'Member'}</strong>,</p>
         <p style="margin: 0 0 18px; color: #334155; font-size: 14px; line-height: 1.5;">
           Use the One-Time Password (OTP) below to complete your <strong>${purpose}</strong> on YFJ Matrimony. This code is valid for 10 minutes.
         </p>
         <div style="text-align: center; margin: 20px 0;">
-          <span style="display: inline-block; background: linear-gradient(90deg, #e1006f, #ff238f); color: #ffffff; font-size: 28px; font-weight: 800; letter-spacing: 8px; padding: 12px 28px; border-radius: 14px;">
+          <span style="display: inline-block; background: linear-gradient(90deg, #A30043, #D40058); color: #ffffff; font-size: 28px; font-weight: 800; letter-spacing: 8px; padding: 12px 28px; border-radius: 14px;">
             ${otp}
           </span>
         </div>
@@ -86,15 +86,15 @@ export async function sendResetPasswordEmail(to, name, resetUrl) {
   const html = `
     <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 520px; margin: 0 auto; background: #fdf4fa; padding: 24px; border-radius: 20px; border: 1px solid #f5cde3;">
       <div style="text-align: center; padding-bottom: 16px;">
-        <h1 style="margin: 0; color: #0c1f57; font-size: 22px;">YFJ Matrimony <span style="color: #ec0075;">Matrimony</span></h1>
+        <h1 style="margin: 0; color: #5E0027; font-size: 22px;">YFJ <span style="color: #B8004C;">Matrimony</span></h1>
       </div>
-      <div style="background: #ffffff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 14px rgba(12,31,87,0.06);">
-        <p style="margin: 0 0 12px; color: #0c1f57; font-size: 15px;">Hello <strong>${name || 'Member'}</strong>,</p>
+      <div style="background: #ffffff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 14px rgba(94,0,39,0.06);">
+        <p style="margin: 0 0 12px; color: #5E0027; font-size: 15px;">Hello <strong>${name || 'Member'}</strong>,</p>
         <p style="margin: 0 0 18px; color: #334155; font-size: 14px; line-height: 1.5;">
           We received a request to reset your password. Click the button below to set a new password (this link expires in 30 minutes and can be used once):
         </p>
         <div style="text-align: center; margin: 24px 0;">
-          <a href="${resetUrl}" style="display: inline-block; background: linear-gradient(90deg, #e1006f, #ff238f); color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 700; padding: 13px 28px; border-radius: 999px;">
+          <a href="${resetUrl}" style="display: inline-block; background: linear-gradient(90deg, #A30043, #D40058); color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 700; padding: 13px 28px; border-radius: 999px;">
             Reset Password
           </a>
         </div>

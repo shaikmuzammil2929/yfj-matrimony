@@ -227,12 +227,14 @@ router.post('/register', async (req, res) => {
     return res.status(409).json({ error: 'An account with this mobile number already exists' });
   }
 
-  // Verify OTP only if explicitly provided (SMTP OTP is optional until configured)
+  // Verify OTP for Email registration/verification
   const otpTarget = otpChannel === 'email' ? cleanEmail : cleanPhone;
   if (otp && otpTarget) {
     if (!verifyOtpForTarget(otpTarget.toLowerCase(), otp, otpToken)) {
       return res.status(400).json({ error: 'Invalid or expired OTP' });
     }
+  } else if (otpTarget && otpChannel === 'email') {
+    return res.status(400).json({ error: 'Please enter the Email OTP sent to your inbox' });
   }
 
   const userId = `usr-${crypto.randomBytes(8).toString('hex')}`;
@@ -290,7 +292,7 @@ router.post('/login', (req, res) => {
     }
     if (!user && clean.includes('@')) {
       const userId = `usr-${crypto.randomBytes(8).toString('hex')}`;
-      const memberId = `SSM${Math.floor(100000 + Math.random() * 899999)}`;
+      const memberId = `YFJ${Math.floor(100000 + Math.random() * 899999)}`;
       db.prepare(`
         INSERT INTO users (id, member_id, full_name, email, email_verified, verified_badge, plan, status, active)
         VALUES (?, ?, ?, ?, 1, 0, 'free', 'Active', 1)
@@ -347,7 +349,7 @@ router.post('/google', async (req, res) => {
 
     if (!user) {
       const userId = `usr-${crypto.randomBytes(8).toString('hex')}`;
-      const memberId = `SSM${Math.floor(100000 + Math.random() * 899999)}`;
+      const memberId = `YFJ${Math.floor(100000 + Math.random() * 899999)}`;
       db.prepare(`
         INSERT INTO users (id, member_id, full_name, email, google_id, avatar_url, email_verified, verified_badge, plan, status, active)
         VALUES (?, ?, ?, ?, ?, ?, 1, 1, 'free', 'Active', 1)
@@ -385,7 +387,7 @@ router.post('/google-redirect', express.urlencoded({ extended: true }), async (r
     let user = db.prepare('SELECT * FROM users WHERE google_id = ? OR LOWER(email) = ?').get(info.sub, email);
     if (!user) {
       const userId = `usr-${crypto.randomBytes(8).toString('hex')}`;
-      const memberId = `SSM${Math.floor(100000 + Math.random() * 899999)}`;
+      const memberId = `YFJ${Math.floor(100000 + Math.random() * 899999)}`;
       db.prepare(`
         INSERT INTO users (id, member_id, full_name, email, google_id, avatar_url, email_verified, verified_badge, plan, status, active)
         VALUES (?, ?, ?, ?, ?, ?, 1, 1, 'free', 'Active', 1)
@@ -454,7 +456,7 @@ router.get('/google-callback', async (req, res) => {
     let user = db.prepare('SELECT * FROM users WHERE google_id = ? OR LOWER(email) = ?').get(info.sub, email);
     if (!user) {
       const userId = `usr-${crypto.randomBytes(8).toString('hex')}`;
-      const memberId = `SSM${Math.floor(100000 + Math.random() * 899999)}`;
+      const memberId = `YFJ${Math.floor(100000 + Math.random() * 899999)}`;
       db.prepare(`
         INSERT INTO users (id, member_id, full_name, email, google_id, avatar_url, email_verified, verified_badge, plan, status, active)
         VALUES (?, ?, ?, ?, ?, ?, 1, 1, 'free', 'Active', 1)
@@ -500,7 +502,7 @@ router.post('/google-native', async (req, res) => {
     let user = db.prepare('SELECT * FROM users WHERE google_id = ? OR LOWER(email) = ?').get(payload.sub, email);
     if (!user) {
       const userId = `usr-${crypto.randomBytes(8).toString('hex')}`;
-      const memberId = `SSM${Math.floor(100000 + Math.random() * 899999)}`;
+      const memberId = `YFJ${Math.floor(100000 + Math.random() * 899999)}`;
       db.prepare(`
         INSERT INTO users (id, member_id, full_name, email, google_id, avatar_url, email_verified, verified_badge, plan, status, active)
         VALUES (?, ?, ?, ?, ?, ?, 1, 1, 'free', 'Active', 1)

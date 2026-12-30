@@ -361,16 +361,21 @@ export const AuthScreen: React.FC = () => {
               />
             </div>
 
-            <div className="bg-white rounded-2xl px-4 py-3 border border-pink-100 shadow-xs flex items-center gap-2.5">
-              <Mail className="w-4 h-4 text-[#ec0075] shrink-0" />
-              <input
-                required
-                type="email"
-                placeholder="Email *"
-                value={regForm.email}
-                onChange={(e) => setRegForm({ ...regForm, email: e.target.value })}
-                className="w-full bg-transparent text-sm font-semibold text-[#0c1f57] focus:outline-none"
-              />
+            <div>
+              <div className="bg-white rounded-2xl px-4 py-3 border border-pink-100 shadow-xs flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-[#B8004C] shrink-0" />
+                <input
+                  required
+                  type="email"
+                  placeholder="Email *"
+                  value={regForm.email}
+                  onChange={(e) => setRegForm({ ...regForm, email: e.target.value })}
+                  className="w-full bg-transparent text-sm font-semibold text-[#5E0027] focus:outline-none"
+                />
+              </div>
+              <p className="text-[11px] font-semibold text-[#B8004C] mt-1 px-1">
+                OTP will be sent directly to this email inbox
+              </p>
             </div>
 
             <div>
@@ -423,7 +428,7 @@ export const AuthScreen: React.FC = () => {
             </div>
 
             <div className="bg-white rounded-2xl border border-pink-100 shadow-xs flex items-center overflow-hidden">
-              <div className="px-3.5 py-3 bg-pink-50/70 border-r border-pink-100 text-xs font-extrabold text-[#0c1f57] shrink-0">
+              <div className="px-3.5 py-3 bg-pink-50/70 border-r border-pink-100 text-xs font-extrabold text-[#5E0027] shrink-0">
                 🇮🇳 +91
               </div>
               <input
@@ -432,19 +437,51 @@ export const AuthScreen: React.FC = () => {
                 placeholder="Enter mobile number *"
                 value={regForm.phone}
                 onChange={(e) => setRegForm({ ...regForm, phone: e.target.value })}
-                className="w-full px-3.5 py-3 bg-transparent text-sm font-semibold text-[#0c1f57] focus:outline-none"
+                className="w-full px-3.5 py-3 bg-transparent text-sm font-semibold text-[#5E0027] focus:outline-none"
               />
             </div>
+
+            {regOtpSent && (
+              <div className="pt-1">
+                <input
+                  required
+                  maxLength={6}
+                  placeholder="Enter 6-digit Email OTP *"
+                  value={regForm.otp}
+                  onChange={(e) => setRegForm({ ...regForm, otp: e.target.value })}
+                  className="w-full text-center tracking-[0.4em] bg-white rounded-2xl px-4 py-3 border-2 border-[#B8004C]/40 text-base font-extrabold text-[#5E0027]"
+                />
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={handleSendRegOtp}
+                  className="mt-1.5 text-xs font-bold text-[#B8004C] hover:underline block mx-auto"
+                >
+                  Resend Email OTP
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="space-y-3 pt-4">
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-yfj-btn text-white font-bold text-sm py-3.5 rounded-full shadow-lg shadow-pink-500/30 flex items-center justify-center gap-2"
-            >
-              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Create Account & Continue'}
-            </button>
+            {!regOtpSent ? (
+              <button
+                type="button"
+                disabled={loading}
+                onClick={handleSendRegOtp}
+                className="w-full bg-yfj-btn text-white font-bold text-sm py-3.5 rounded-full shadow-lg shadow-pink-500/30 flex items-center justify-center gap-2"
+              >
+                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Get Email OTP'}
+              </button>
+            ) : (
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-yfj-btn text-white font-bold text-sm py-3.5 rounded-full shadow-lg shadow-pink-500/30 flex items-center justify-center gap-2"
+              >
+                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Verify Email OTP & Continue'}
+              </button>
+            )}
 
             <p className="text-center text-[11px] text-[#0c1f57]/70">
               By registering, I agree to the{' '}
@@ -533,40 +570,71 @@ export const AuthScreen: React.FC = () => {
             </div>
           )}
 
-          {/* SINGLE-SCREEN EMAIL LOGIN VIEW */}
+          {/* SINGLE-SCREEN EMAIL LOGIN VIEW (Password or Email OTP) */}
           {view === 'login' && (
-            <form onSubmit={handleLoginSubmit} className="space-y-2.5">
-              <div className="flex items-center bg-white rounded-full px-4 py-2.5 shadow-sm border border-pink-100">
+            <form onSubmit={handleLoginSubmit} className="space-y-2">
+              <div className="grid grid-cols-2 gap-1 bg-white p-1 rounded-full border border-pink-100 text-[11px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => { setLoginMethod('password'); setErrorMsg(''); }}
+                  className={`py-1 rounded-full transition ${loginMethod === 'password' ? 'bg-yfj-btn text-white shadow' : 'text-[#5E0027]/75'}`}
+                >
+                  Email &amp; Password
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setLoginMethod('otp'); setErrorMsg(''); }}
+                  className={`py-1 rounded-full transition ${loginMethod === 'otp' ? 'bg-yfj-btn text-white shadow' : 'text-[#5E0027]/75'}`}
+                >
+                  Email OTP
+                </button>
+              </div>
+
+              <div className="flex items-center bg-white rounded-full px-4 py-2 shadow-sm border border-pink-100">
                 <Mail className="w-4 h-4 text-[#8C0039] mr-2.5 shrink-0" />
                 <input
                   type="email"
                   required
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
-                  placeholder="Enter your email address"
+                  placeholder={loginMethod === 'otp' ? 'Enter email for OTP' : 'Enter your email address'}
                   className="w-full bg-transparent text-sm font-semibold text-[#2D1120] focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center bg-white rounded-full px-4 py-2.5 shadow-sm border border-pink-100">
-                <Lock className="w-4 h-4 text-[#8C0039] mr-2.5 shrink-0" />
-                <input
-                  type={showLoginPass ? 'text' : 'password'}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter password"
-                  className="w-full bg-transparent text-sm font-semibold text-[#2D1120] focus:outline-none"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowLoginPass((s) => !s)}
-                  aria-label={showLoginPass ? 'Hide password' : 'Show password'}
-                  className="text-[#4A1D33]/60 hover:text-[#B8004C] ml-2"
-                >
-                  {showLoginPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
+              {loginMethod === 'password' ? (
+                <div className="flex items-center bg-white rounded-full px-4 py-2 shadow-sm border border-pink-100">
+                  <Lock className="w-4 h-4 text-[#8C0039] mr-2.5 shrink-0" />
+                  <input
+                    type={showLoginPass ? 'text' : 'password'}
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter password"
+                    className="w-full bg-transparent text-sm font-semibold text-[#2D1120] focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowLoginPass((s) => !s)}
+                    aria-label={showLoginPass ? 'Hide password' : 'Show password'}
+                    className="text-[#4A1D33]/60 hover:text-[#B8004C] ml-2"
+                  >
+                    {showLoginPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              ) : (
+                loginOtpSent && (
+                  <input
+                    type="text"
+                    required
+                    maxLength={6}
+                    value={loginOtp}
+                    onChange={(e) => setLoginOtp(e.target.value)}
+                    placeholder="Enter 6-digit Email OTP"
+                    className="w-full text-center tracking-[0.4em] bg-white rounded-full px-4 py-2 shadow-sm border border-pink-200 text-sm font-extrabold text-[#5E0027]"
+                  />
+                )
+              )}
 
               <div className="flex items-center justify-between text-xs px-1">
                 <label className="flex items-center gap-1.5 font-semibold text-[#4A1D33]/75 cursor-pointer">
@@ -593,13 +661,13 @@ export const AuthScreen: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-yfj-btn text-white font-bold text-sm py-3 rounded-full shadow-lg shadow-pink-500/25 flex items-center justify-center gap-2 active:scale-[0.98] transition disabled:opacity-70"
+                className="w-full bg-yfj-btn text-white font-bold text-sm py-2.5 rounded-full shadow-lg shadow-pink-500/25 flex items-center justify-center gap-2 active:scale-[0.98] transition disabled:opacity-70"
               >
                 {loading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
                   <>
-                    <span>Sign In</span>
+                    <span>{loginMethod === 'otp' && !loginOtpSent ? 'Send Email OTP' : 'Sign In'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
